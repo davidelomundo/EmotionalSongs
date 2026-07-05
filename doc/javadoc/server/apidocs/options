@@ -1,0 +1,22 @@
+-classpath
+'/Users/davide/.m2/repository/org/postgresql/postgresql/42.5.4/postgresql-42.5.4.jar:/Users/davide/.m2/repository/org/openjfx/javafx-controls/20.0.2/javafx-controls-20.0.2.jar:/Users/davide/.m2/repository/org/openjfx/javafx-controls/20.0.2/javafx-controls-20.0.2-mac-aarch64.jar:/Users/davide/.m2/repository/org/openjfx/javafx-fxml/20.0.2/javafx-fxml-20.0.2.jar:/Users/davide/.m2/repository/org/openjfx/javafx-fxml/20.0.2/javafx-fxml-20.0.2-mac-aarch64.jar:/Users/davide/.m2/repository/org/openjfx/javafx-graphics/20.0.2/javafx-graphics-20.0.2.jar:/Users/davide/.m2/repository/org/openjfx/javafx-graphics/20.0.2/javafx-graphics-20.0.2-mac-aarch64.jar:/Users/davide/.m2/repository/org/openjfx/javafx-base/20.0.2/javafx-base-20.0.2.jar:/Users/davide/.m2/repository/org/openjfx/javafx-base/20.0.2/javafx-base-20.0.2-mac-aarch64.jar:/Users/davide/.m2/repository/io/github/cdimascio/dotenv-java/3.0.0/dotenv-java-3.0.0.jar:/Users/davide/.m2/repository/com/zaxxer/HikariCP/5.0.1/HikariCP-5.0.1.jar:/Users/davide/.m2/repository/org/slf4j/slf4j-api/2.0.7/slf4j-api-2.0.7.jar:/Users/davide/.m2/repository/ch/qos/logback/logback-classic/1.4.11/logback-classic-1.4.11.jar:/Users/davide/.m2/repository/ch/qos/logback/logback-core/1.4.11/logback-core-1.4.11.jar:/Users/davide/.m2/repository/org/mindrot/jbcrypt/0.4/jbcrypt-0.4.jar'
+-encoding
+'UTF-8'
+-protected
+-sourcepath
+'/Users/davide/Developer/EmotionalSongs/serverES/src/main/java'
+-author
+-bottom
+'Copyright &#169; 2023. All rights reserved.'
+-charset
+'UTF-8'
+-d
+'/Users/davide/Developer/EmotionalSongs/serverES/target/site/apidocs'
+-docencoding
+'UTF-8'
+-doctitle
+'emotionalsongs 2.0 API'
+-use
+-version
+-windowtitle
+'emotionalsongs 2.0 API'

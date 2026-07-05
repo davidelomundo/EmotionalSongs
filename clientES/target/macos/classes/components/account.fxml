@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.shape.Line?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane id="AnchorPane" minHeight="332.0" minWidth="435.0" prefHeight="440.0" prefWidth="435.0" xmlns="http://javafx.com/javafx/18" xmlns:fx="http://javafx.com/fxml/1"> 
+    <children>
+    <!--parte destra, titoletto e textfields per l'inserimento dei dati utente-->
+      <Label fx:id="lTitle" alignment="CENTER" layoutX="151.0" layoutY="20.0" style="-fx-alignment: center;" text="Dettagli Account" textAlignment="CENTER" AnchorPane.leftAnchor="5.0" AnchorPane.rightAnchor="5.0">
+         <font>
+            <Font size="20.0" />
+         </font>
+      </Label>
+      <AnchorPane layoutY="80.0" AnchorPane.bottomAnchor="80.0" AnchorPane.leftAnchor="5.0" AnchorPane.rightAnchor="5.0" AnchorPane.topAnchor="80.0">
+         <children>
+            <GridPane fx:id="gpAccount" alignment="CENTER" minHeight="280.0" minWidth="435.0" prefHeight="280.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+              <columnConstraints>
+                <ColumnConstraints halignment="CENTER" hgrow="ALWAYS" minWidth="10.0" percentWidth="50.0" />
+                <ColumnConstraints halignment="CENTER" hgrow="ALWAYS" minWidth="10.0" percentWidth="50.0" />
+              </columnConstraints>
+              <rowConstraints>
+                <RowConstraints minHeight="30.0" percentHeight="20.0" valignment="CENTER" vgrow="ALWAYS" />
+                  <RowConstraints minHeight="10.0" percentHeight="20.0" valignment="CENTER" vgrow="ALWAYS" />
+                  <RowConstraints minHeight="10.0" percentHeight="20.0" prefHeight="30.0" valignment="CENTER" vgrow="ALWAYS" />
+                  <RowConstraints minHeight="10.0" percentHeight="20.0" valignment="CENTER" vgrow="ALWAYS" />
+                  <RowConstraints maxHeight="20.0" minHeight="20.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" percentHeight="20.0" valignment="CENTER" vgrow="ALWAYS" />
+                  <RowConstraints minHeight="10.0" percentHeight="20.0" valignment="CENTER" vgrow="ALWAYS" />
+              </rowConstraints>
+               <children>
+                  <TextField fx:id="tfName" prefHeight="35.0" prefWidth="130.0" promptText="First Name" style="-fx-border-radius: 5px;" GridPane.halignment="RIGHT" GridPane.hgrow="ALWAYS" GridPane.valignment="CENTER" GridPane.vgrow="ALWAYS">
+                     <GridPane.margin>
+                        <Insets left="100.0" right="20.0" />
+                     </GridPane.margin>
+                  </TextField>
+                  <TextField fx:id="tfSecondName" prefHeight="35.0" prefWidth="130.0" promptText="Second Name" style="-fx-border-radius: 5;" GridPane.columnIndex="1" GridPane.halignment="LEFT">
+                     <GridPane.margin>
+                        <Insets left="20.0" right="100.0" />
+                     </GridPane.margin>
+                  </TextField>
+                  <TextField fx:id="tfCodFisc" maxWidth="1.7976931348623157E308" prefHeight="35.0" prefWidth="130.0" promptText="CodFisc" style="-fx-border-radius: 5;" GridPane.columnSpan="2" GridPane.halignment="RIGHT" GridPane.rowIndex="1">
+                     <GridPane.margin>
+                        <Insets left="100.0" right="100.0" />
+                     </GridPane.margin>
+                  </TextField>
+                  <TextField fx:id="tfVia" maxWidth="170.0" prefHeight="35.0" prefWidth="130.0" promptText="Via" style="-fx-border-radius: 5;" GridPane.halignment="RIGHT" GridPane.rowIndex="2">
+                     <GridPane.margin>
+                        <Insets right="2.0" />
+                     </GridPane.margin>
+                  </TextField>
+                  <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                     <children>
+                        <TextField fx:id="tfCivico" maxWidth="80.0" prefHeight="35.0" prefWidth="101.0" promptText="Civico" style="-fx-border-radius: 5;">
+                           <padding>
+                              <Insets left="5.0" />
+                           </padding>
+                        </TextField>
+                        <TextField fx:id="tfCap" maxWidth="80.0" prefHeight="35.0" prefWidth="130.0" promptText="Cap" style="-fx-border-radius: 5;" />
+                     </children>
+                     <GridPane.margin>
+                        <Insets left="2.0" />
+                     </GridPane.margin>
+                  </HBox>
+                  <TextField fx:id="tfComune" maxWidth="170.0" prefHeight="35.0" prefWidth="130.0" promptText="Comune" style="-fx-border-radius: 5;" GridPane.halignment="RIGHT" GridPane.rowIndex="3">
+                     <GridPane.margin>
+                        <Insets right="2.0" />
+                     </GridPane.margin>
+                  </TextField>
+                  <TextField fx:id="tfProvincia" maxWidth="170.0" prefHeight="35.0" prefWidth="130.0" promptText="Provincia" style="-fx-border-radius: 5;" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.rowIndex="3">
+                     <GridPane.margin>
+                        <Insets left="2.0" />
+                     </GridPane.margin>
+                  </TextField>
+                  <Line endX="100.0" startX="-100.0" startY="-0.001665651798248291" style="-fx-opacity: 0.3;" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="4" />
+                  <PasswordField fx:id="pfPasswordNew" prefHeight="35.0" prefWidth="65.0" promptText="New Password" style="-fx-border-radius: 5; visibility: 1;" GridPane.halignment="CENTER" GridPane.rowIndex="6">
+                     <GridPane.margin>
+                        <Insets left="25.0" right="5.0" />
+                     </GridPane.margin>
+                  </PasswordField>
+                  <PasswordField fx:id="pfPasswordConfirm" maxHeight="35.0" promptText="Confirm Password" style="-fx-border-radius: 5; visibility: 1;" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="6">
+                     <GridPane.margin>
+                        <Insets left="5.0" right="25.0" />
+                     </GridPane.margin></PasswordField>
+                  <Label text="Modifica Password" GridPane.columnSpan="2" GridPane.rowIndex="5">
+                     <font>
+                        <Font size="16.0" />
+                     </font>
+                  </Label>
+               </children>
+            </GridPane>
+         </children>
+      </AnchorPane>
+      <Button alignment="CENTER" layoutX="168.0" layoutY="388.0" maxHeight="40.0" mnemonicParsing="false" onMouseClicked="#update" onMouseEntered="#onMouseEntered" onMouseExited="#onMouseExited" style="-fx-background-color: #00c0f1; -fx-background-radius: 50;" text="Salva modifiche" AnchorPane.bottomAnchor="30.0" AnchorPane.leftAnchor="100.0" AnchorPane.rightAnchor="100.0" />
+      <Label fx:id="lbResult" layoutX="48.0" layoutY="55.0" text="Label" textFill="RED" visible="false" />
+    </children>
+</AnchorPane>

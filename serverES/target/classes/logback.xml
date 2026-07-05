@@ -1,0 +1,4 @@
+<configuration>
+    <!-- Disabilita il debug di HikariCP -->
+    <logger name="com.zaxxer.hikari" level="WARN" />
+</configuration>

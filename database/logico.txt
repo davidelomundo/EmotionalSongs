@@ -1,0 +1,8 @@
+utentiregistrati(nome, cognome, codfisc, via, civico, cap, comune, provincia, email, username, password)
+playlist(id, nome, username)
+canzoni(id, titolo, data, durata)
+appartiene(idplaylist, idcanzone)
+autori(id, nome)
+realizza(idcanzone, idautore)
+emozioni(id, nome)
+valutazioni(username, idcanzone, emozione, commento, voto)

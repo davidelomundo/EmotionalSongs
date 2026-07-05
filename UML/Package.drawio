@@ -1,0 +1,106 @@
+<mxfile host="app.diagrams.net" modified="2023-09-01T12:51:21.222Z" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.6 Safari/605.1.15" etag="JmsepqbN-frvQ1UTvvh-" version="21.7.1" type="device">
+  <diagram name="Page-1" id="b5b7bab2-c9e2-2cf4-8b2a-24fd1a2a6d21">
+    <mxGraphModel dx="1244" dy="848" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" background="none" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="6e0c8c40b5770093-72" value="" style="shape=folder;fontStyle=1;spacingTop=10;tabWidth=194;tabHeight=22;tabPosition=left;html=1;rounded=0;shadow=0;comic=0;labelBackgroundColor=none;strokeWidth=1;fillColor=none;fontFamily=Verdana;fontSize=10;align=center;container=0;" parent="1" vertex="1">
+          <mxGeometry x="80" y="10" width="1000" height="370" as="geometry" />
+        </mxCell>
+        <mxCell id="6e0c8c40b5770093-73" value="Client" style="text;html=1;align=left;verticalAlign=top;spacingTop=-4;fontSize=10;fontFamily=Verdana;container=0;fontStyle=1" parent="1" vertex="1">
+          <mxGeometry x="158.46" y="10" width="89" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="USgjmM93DlnPYqOHHGSv-58" value="" style="shape=folder;fontStyle=1;spacingTop=10;tabWidth=123;tabHeight=24;tabPosition=left;html=1;rounded=0;shadow=0;comic=0;labelBackgroundColor=none;strokeWidth=1;fontFamily=Verdana;fontSize=10;align=left;container=0;" parent="1" vertex="1">
+          <mxGeometry x="100" y="36" width="960" height="320" as="geometry" />
+        </mxCell>
+        <mxCell id="USgjmM93DlnPYqOHHGSv-59" value="&lt;b&gt;emotionalsongs&lt;br&gt;&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;container=0;" parent="1" vertex="1">
+          <mxGeometry x="133.54" y="34" width="61.46" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="6e0c8c40b5770093-25" value="&lt;span style=&quot;font-weight: normal;&quot;&gt;+ Utente&lt;br&gt;+ Autore&lt;br&gt;+ Canzone&lt;br&gt;+ Indirizzo&lt;br&gt;+ Playlist&lt;br&gt;+ Valutazione&lt;br&gt;&lt;/span&gt;&lt;div style=&quot;&quot;&gt;&lt;span style=&quot;font-weight: normal;&quot;&gt;+ Emozione&lt;/span&gt;&lt;/div&gt;" style="shape=folder;fontStyle=1;spacingTop=10;tabWidth=123;tabHeight=24;tabPosition=left;html=1;rounded=0;shadow=0;comic=0;labelBackgroundColor=none;strokeWidth=1;fontFamily=Verdana;fontSize=10;align=left;container=0;" parent="1" vertex="1">
+          <mxGeometry x="195" y="68" width="130" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="gyCqCKadlcO5NxE8IZ7f-12" value="&lt;b&gt;model&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;container=0;" parent="1" vertex="1">
+          <mxGeometry x="223.53999999999996" y="68" width="61.46" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="USgjmM93DlnPYqOHHGSv-2" value="&lt;span style=&quot;font-weight: normal;&quot;&gt;+ RemoteUtente&lt;br&gt;+ RemoteCanzone&lt;br&gt;+ RemotePlaylist&lt;br&gt;+ RemoteValutazione&lt;br&gt;&lt;/span&gt;" style="shape=folder;fontStyle=1;spacingTop=10;tabWidth=123;tabHeight=24;tabPosition=left;html=1;rounded=0;shadow=0;comic=0;labelBackgroundColor=none;strokeWidth=1;fontFamily=Verdana;fontSize=10;align=left;container=0;" parent="1" vertex="1">
+          <mxGeometry x="195" y="230" width="130" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="USgjmM93DlnPYqOHHGSv-3" value="&lt;b&gt;remote&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;container=0;" parent="1" vertex="1">
+          <mxGeometry x="223.53999999999996" y="228" width="61.46" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="USgjmM93DlnPYqOHHGSv-15" value="&lt;span style=&quot;font-weight: 400;&quot;&gt;+ RemoteManager&lt;/span&gt;" style="shape=folder;fontStyle=1;spacingTop=10;tabWidth=123;tabHeight=24;tabPosition=left;html=1;rounded=0;shadow=0;comic=0;labelBackgroundColor=none;strokeWidth=1;fontFamily=Verdana;fontSize=10;align=left;container=0;" parent="1" vertex="1">
+          <mxGeometry x="380" y="165" width="130" height="77" as="geometry" />
+        </mxCell>
+        <mxCell id="USgjmM93DlnPYqOHHGSv-16" value="&lt;b&gt;util&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;container=0;" parent="1" vertex="1">
+          <mxGeometry x="410" y="163" width="61.46" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="USgjmM93DlnPYqOHHGSv-4" value="" style="shape=folder;fontStyle=1;spacingTop=10;tabWidth=123;tabHeight=24;tabPosition=left;html=1;rounded=0;shadow=0;comic=0;labelBackgroundColor=none;strokeWidth=1;fontFamily=Verdana;fontSize=10;align=left;container=0;" parent="1" vertex="1">
+          <mxGeometry x="610" y="70" width="400" height="270" as="geometry" />
+        </mxCell>
+        <mxCell id="USgjmM93DlnPYqOHHGSv-5" value="&lt;b&gt;resources&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;container=0;" parent="1" vertex="1">
+          <mxGeometry x="640" y="68" width="61.46" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="USgjmM93DlnPYqOHHGSv-6" value="" style="shape=folder;fontStyle=1;spacingTop=10;tabWidth=123;tabHeight=24;tabPosition=left;html=1;rounded=0;shadow=0;comic=0;labelBackgroundColor=none;strokeWidth=1;fontFamily=Verdana;fontSize=10;align=left;container=0;" parent="1" vertex="1">
+          <mxGeometry x="625" y="120" width="160" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="USgjmM93DlnPYqOHHGSv-7" value="&lt;b&gt;components&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;container=0;" parent="1" vertex="1">
+          <mxGeometry x="655" y="120" width="61.46" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="USgjmM93DlnPYqOHHGSv-8" value="" style="shape=folder;fontStyle=1;spacingTop=10;tabWidth=123;tabHeight=24;tabPosition=left;html=1;rounded=0;shadow=0;comic=0;labelBackgroundColor=none;strokeWidth=1;fontFamily=Verdana;fontSize=10;align=left;container=0;" parent="1" vertex="1">
+          <mxGeometry x="845" y="124" width="150" height="186" as="geometry" />
+        </mxCell>
+        <mxCell id="USgjmM93DlnPYqOHHGSv-9" value="&lt;b&gt;view&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;container=0;" parent="1" vertex="1">
+          <mxGeometry x="873.54" y="124" width="61.46" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="USgjmM93DlnPYqOHHGSv-10" value="&lt;span style=&quot;font-weight: normal;&quot;&gt;+ Auth&lt;br&gt;+ Primary&lt;/span&gt;" style="shape=folder;fontStyle=1;spacingTop=10;tabWidth=123;tabHeight=24;tabPosition=left;html=1;rounded=0;shadow=0;comic=0;labelBackgroundColor=none;strokeWidth=1;fontFamily=Verdana;fontSize=10;align=left;container=0;" parent="1" vertex="1">
+          <mxGeometry x="855" y="182.5" width="130" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="USgjmM93DlnPYqOHHGSv-11" value="&lt;b&gt;controller&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;container=0;" parent="1" vertex="1">
+          <mxGeometry x="889.27" y="180" width="61.46" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="USgjmM93DlnPYqOHHGSv-12" value="&lt;span style=&quot;font-weight: normal;&quot;&gt;+ Account&lt;br&gt;+ Home&lt;br&gt;+ Logina&lt;br&gt;+ PlaylistInfo&lt;br&gt;+ Registrazione&lt;br&gt;+ SongInfo&lt;br&gt;+ SongRow&lt;/span&gt;" style="shape=folder;fontStyle=1;spacingTop=10;tabWidth=123;tabHeight=24;tabPosition=left;html=1;rounded=0;shadow=0;comic=0;labelBackgroundColor=none;strokeWidth=1;fontFamily=Verdana;fontSize=10;align=left;container=0;" parent="1" vertex="1">
+          <mxGeometry x="640" y="165" width="130" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="USgjmM93DlnPYqOHHGSv-13" value="&lt;b&gt;controller&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;container=0;" parent="1" vertex="1">
+          <mxGeometry x="666" y="163" width="61.46" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="USgjmM93DlnPYqOHHGSv-68" value="+ App" style="text;strokeColor=none;align=center;fillColor=none;html=1;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="110" y="68" width="60" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="USgjmM93DlnPYqOHHGSv-69" value="" style="shape=folder;fontStyle=1;spacingTop=10;tabWidth=194;tabHeight=22;tabPosition=left;html=1;rounded=0;shadow=0;comic=0;labelBackgroundColor=none;strokeWidth=1;fillColor=none;fontFamily=Verdana;fontSize=10;align=center;container=0;" parent="1" vertex="1">
+          <mxGeometry x="85" y="414" width="495" height="370" as="geometry" />
+        </mxCell>
+        <mxCell id="USgjmM93DlnPYqOHHGSv-70" value="Server" style="text;html=1;align=left;verticalAlign=top;spacingTop=-4;fontSize=10;fontFamily=Verdana;container=0;fontStyle=1" parent="1" vertex="1">
+          <mxGeometry x="163.46" y="414" width="89" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="USgjmM93DlnPYqOHHGSv-71" value="" style="shape=folder;fontStyle=1;spacingTop=10;tabWidth=123;tabHeight=24;tabPosition=left;html=1;rounded=0;shadow=0;comic=0;labelBackgroundColor=none;strokeWidth=1;fontFamily=Verdana;fontSize=10;align=left;container=0;" parent="1" vertex="1">
+          <mxGeometry x="105" y="440" width="445" height="320" as="geometry" />
+        </mxCell>
+        <mxCell id="USgjmM93DlnPYqOHHGSv-72" value="&lt;b style=&quot;border-color: var(--border-color); font-size: 12.000001px;&quot;&gt;emotionalsongs&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;container=0;" parent="1" vertex="1">
+          <mxGeometry x="138.54" y="438" width="61.46" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="USgjmM93DlnPYqOHHGSv-73" value="&lt;span style=&quot;font-weight: normal;&quot;&gt;+ Utente&lt;br&gt;+ Autore&lt;br&gt;+ Canzone&lt;br&gt;+ Indirizzo&lt;br&gt;+ Playlist&lt;br&gt;+ Valutazione&lt;br&gt;&lt;/span&gt;&lt;div style=&quot;&quot;&gt;&lt;span style=&quot;font-weight: normal;&quot;&gt;+ Emozione&lt;/span&gt;&lt;/div&gt;" style="shape=folder;fontStyle=1;spacingTop=10;tabWidth=123;tabHeight=24;tabPosition=left;html=1;rounded=0;shadow=0;comic=0;labelBackgroundColor=none;strokeWidth=1;fontFamily=Verdana;fontSize=10;align=left;container=0;" parent="1" vertex="1">
+          <mxGeometry x="200" y="472" width="130" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="USgjmM93DlnPYqOHHGSv-74" value="&lt;b&gt;model&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;container=0;" parent="1" vertex="1">
+          <mxGeometry x="228.53999999999996" y="472" width="61.46" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="USgjmM93DlnPYqOHHGSv-75" value="&lt;span style=&quot;font-weight: normal;&quot;&gt;+ RemoteUtente&lt;br&gt;+ RemoteCanzone&lt;br&gt;+ RemotePlaylist&lt;br&gt;+ RemoteValutazione&lt;br&gt;&lt;/span&gt;" style="shape=folder;fontStyle=1;spacingTop=10;tabWidth=123;tabHeight=24;tabPosition=left;html=1;rounded=0;shadow=0;comic=0;labelBackgroundColor=none;strokeWidth=1;fontFamily=Verdana;fontSize=10;align=left;container=0;" parent="1" vertex="1">
+          <mxGeometry x="200" y="634" width="130" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="USgjmM93DlnPYqOHHGSv-76" value="&lt;b&gt;remote&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;container=0;" parent="1" vertex="1">
+          <mxGeometry x="228.53999999999996" y="632" width="61.46" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="USgjmM93DlnPYqOHHGSv-77" value="&lt;span style=&quot;font-weight: 400;&quot;&gt;+ DatabaseManager&lt;br&gt;&lt;/span&gt;" style="shape=folder;fontStyle=1;spacingTop=10;tabWidth=123;tabHeight=24;tabPosition=left;html=1;rounded=0;shadow=0;comic=0;labelBackgroundColor=none;strokeWidth=1;fontFamily=Verdana;fontSize=10;align=left;container=0;" parent="1" vertex="1">
+          <mxGeometry x="385" y="569" width="130" height="77" as="geometry" />
+        </mxCell>
+        <mxCell id="USgjmM93DlnPYqOHHGSv-78" value="&lt;b&gt;util&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;container=0;" parent="1" vertex="1">
+          <mxGeometry x="415" y="567" width="61.46" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="USgjmM93DlnPYqOHHGSv-89" value="+ App" style="text;strokeColor=none;align=center;fillColor=none;html=1;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="115" y="472" width="60" height="30" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

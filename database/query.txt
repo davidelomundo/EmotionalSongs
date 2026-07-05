@@ -1,0 +1,26 @@
+# Query per prelevare le playlist di un utente
+SELECT * FROM Playlist WHERE username = ?;
+
+# Query per prelevare le canzoni di una playlist
+SELECT * FROM Canzoni WHERE id IN (SELECT idCanzone FROM Appartiene WHERE idPlaylist = ?);
+
+# Query per prelevare le canzoni di un utente
+SELECT * FROM Canzoni WHERE id IN (SELECT idCanzone FROM Appartiene WHERE idPlaylist IN (SELECT id FROM Playlist WHERE username = ?));
+
+# Query per prelevare le canzoni di un autore
+SELECT * FROM Canzoni WHERE id IN (SELECT idCanzone FROM Realizza WHERE idAutore = ?);
+
+# Query per verificare se un utente è registrato
+SELECT * FROM UtentiRegistrati WHERE username = ? AND password = ?;
+
+# Query per inserire un utente
+INSERT INTO UtentiRegistrati (nome, cognome, codFisc, via, civico, cap, comune, provincia, email, password) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+# Query per inserire una playlist
+INSERT INTO Playlist (nome, username) VALUES (?, ?);
+
+# Query per inserire una canzone in una playlist
+INSERT INTO Appartiene (idPlaylist, idCanzone) VALUES (?, ?);
+
+# Query per inserire una valutazione in una canzone
+INSERT INTO Valutazioni (username, idCanzone, emozione, commento, voto) VALUES (?, ?, ?, ?, ?);

@@ -1,0 +1,13 @@
+emotionalsongs/model/Valutazione.class
+emotionalsongs/remote/RemoteValutazione.class
+emotionalsongs/model/Indirizzo.class
+emotionalsongs/util/DatabaseManager.class
+emotionalsongs/model/Utente.class
+emotionalsongs/model/Canzone.class
+emotionalsongs/remote/RemoteCanzone.class
+emotionalsongs/remote/RemoteUtente.class
+emotionalsongs/EmotionalSongs.class
+emotionalsongs/model/Valutazione$Emozione.class
+emotionalsongs/model/Autore.class
+emotionalsongs/model/Playlist.class
+emotionalsongs/remote/RemotePlaylist.class
