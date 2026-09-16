@@ -24,17 +24,16 @@ import javafx.stage.Stage;
 import javafx.util.Duration;
 
 /**
- * Classe per la gestione della pagina di login.
- * Permette di effettuare il login e di accedere alla pagina principale
- * dell'applicazione.
- * In caso di errore, mostra un messaggio di errore.
+ * Handles the login page.
+ * It authenticates the user and opens the main application window when the
+ * credentials are valid.
+ * If an error occurs, it displays an error message.
  * 
- * @author Bindella Mattia (748239, VA)
- * @author Riccardo Grazioli (748701, VA)
- * @author Davide Lo Mundo (748745, VA)
+ * @author Bindella Mattia
+ * @author Davide Lo Mundo
  * 
- * @version 2.0
- * @since 2023-09-02
+ * @version 3.0
+ * @since 2026-09-16
  */
 public class Login implements Initializable {
 
@@ -68,7 +67,7 @@ public class Login implements Initializable {
         initializeErrorFadeIn();
     }
 
-    // Animazione per il messaggio di errore.
+    // Fade-in animation for the error message.
     private void initializeErrorFadeIn() {
         double fadeDuration = 500;
         fadeIn = new FadeTransition(Duration.millis(fadeDuration), lbError);
@@ -78,7 +77,7 @@ public class Login implements Initializable {
         fadeIn.setAutoReverse(false);
     }
 
-    // Metodo per la gestione del login.
+    // Handles the login action.
     @FXML
     private void handleLogin() throws Exception {
         String username = tfUsername.getText();
@@ -92,7 +91,7 @@ public class Login implements Initializable {
                     fadeIn.playFromStart();
                 }
             } else {
-                // Apertura primary.fxml
+                // Open the main application window.
                 FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/primary.fxml"));
                 Primary controller = new Primary(utente);
                 loader.setController(controller);
@@ -102,7 +101,7 @@ public class Login implements Initializable {
                 stage.initModality(Modality.APPLICATION_MODAL);
                 stage.setTitle("EmotionalSongs");
 
-                // Ottenimento delle dimensioni dello schermo
+                // Use the screen dimensions to size the window proportionally.
                 Screen screen = Screen.getPrimary();
                 double screenWidth = screen.getBounds().getWidth();
                 double screenHeight = screen.getBounds().getHeight();
@@ -122,19 +121,19 @@ public class Login implements Initializable {
         }
     }
 
-    // Cambio di colore del testo del bottone quando il cursore entra.
+    // Changes the button text color when the pointer enters.
     @FXML
     private void onMouseEntered(MouseEvent event) {
         animateTextColorChange((Button) event.getSource(), Color.WHITE);
     }
 
-    // Cambio di colore del testo del bottone quando il cursore esce.
+    // Changes the button text color when the pointer exits.
     @FXML
     private void onMouseExited(MouseEvent event) {
         animateTextColorChange((Button) event.getSource(), Color.BLACK);
     }
 
-    // Animazione per il cambio di colore del testo del bottone.
+    // Animates the button text color transition.
     private void animateTextColorChange(Button button, Color targetColor) {
         Timeline timeline = new Timeline(
                 new KeyFrame(Duration.ZERO, new KeyValue(button.textFillProperty(), button.getTextFill())),

@@ -1,7 +1,6 @@
 /*
-Bindella Mattia (748239, VA)
-Riccardo Grazioli (748701, VA)
-Davide Lo Mundo (748745, VA)
+Bindella Mattia
+Davide Lo Mundo
 */
 
 package emotionalsongs.resources.view.controller;
@@ -31,16 +30,14 @@ import emotionalsongs.resources.components.controller.PlaylistInfo;
 import emotionalsongs.util.RemoteManager;
 
 /**
- * Questa classe è il controller per la vista principale dell'applicazione.
- * Gestisce la navigazione principale, l'interazione dell'utente e il
- * caricamento di pagine.
+ * Controller for the main application view. It handles navigation,
+ * interaction, and page loading.
  * 
- * @author Bindella Mattia (748239, VA)
- * @author Riccardo Grazioli (748701, VA)
- * @author Davide Lo Mundo (748745, VA)
+ * @author Bindella Mattia
+ * @author Davide Lo Mundo
  * 
- * @version 2.0
- * @since 2023-09-02
+ * @version 3.0
+ * @since 2026-09-16
  */
 public class Primary implements Initializable {
     @FXML
@@ -81,7 +78,7 @@ public class Primary implements Initializable {
         if (utente != null)
             btnLogout.setVisible(true);
 
-        btnAccount.setText(utente == null ? "Accedi" : "Account");
+        btnAccount.setText(utente == null ? "Log in" : "Account");
         remotePlaylist = RemoteManager.getInstance().getRemotePlaylist();
         remoteUtente = RemoteManager.getInstance().getRemoteUtente();
 

@@ -28,16 +28,16 @@
                <font>
                   <Font size="16.0" />
                </font></Label>
-            <Label fx:id="lbAutore" text="Autore" VBox.vgrow="ALWAYS">
+            <Label fx:id="lbAutore" text="Author" VBox.vgrow="ALWAYS">
                <font>
                   <Font size="12.0" />
                </font></Label>
          </children>
       </VBox>
-      <Label fx:id="lbData" text="Data" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.hgrow="ALWAYS" GridPane.vgrow="ALWAYS" />
-      <Label fx:id="lbDurata" text="Durata" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.hgrow="ALWAYS" GridPane.vgrow="ALWAYS" />
-      <Label fx:id="lbEmozione" text="Emozione" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.hgrow="ALWAYS" GridPane.vgrow="ALWAYS" />
-      <Label fx:id="lbNumero" text="Numero" GridPane.halignment="LEFT" GridPane.hgrow="ALWAYS" GridPane.vgrow="ALWAYS">
+      <Label fx:id="lbData" text="Date" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.hgrow="ALWAYS" GridPane.vgrow="ALWAYS" />
+      <Label fx:id="lbDurata" text="Duration" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.hgrow="ALWAYS" GridPane.vgrow="ALWAYS" />
+      <Label fx:id="lbEmozione" text="Emotion" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.hgrow="ALWAYS" GridPane.vgrow="ALWAYS" />
+      <Label fx:id="lbNumero" text="No." GridPane.halignment="LEFT" GridPane.hgrow="ALWAYS" GridPane.vgrow="ALWAYS">
          <GridPane.margin>
             <Insets left="25.0" />
          </GridPane.margin></Label>

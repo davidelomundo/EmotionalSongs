@@ -9,20 +9,17 @@ import emotionalsongs.remote.RemotePlaylist;
 import emotionalsongs.util.DatabaseManager;
 
 /**
- * La classe Playlist modella il concetto di playlist come contenitore di brani
- * musicali.
+ * Represents a playlist as a container for songs.
  * 
- * Implementa {@code Serializable} per permettere la serializzazione e la
- * trasmissione dell'oggetto tra client e server.
- * Implementa l'interfaccia {@link RemotePlaylist} per permettere di chiamare i
- * metodi remoti.
+ * Implements {@code Serializable} so the object can be serialized and sent
+ * between client and server.
+ * Implements {@link RemotePlaylist} to expose remote operations.
  * 
- * @author Bindella Mattia (748239, VA)
- * @author Riccardo Grazioli (748701, VA)
- * @author Davide Lo Mundo (748745, VA)
+ * @author Bindella Mattia
+ * @author Davide Lo Mundo
  * 
- * @version 2.0
- * @since 2023-09-02
+ * @version 3.0
+ * @since 2026-09-16
  */
 public class Playlist implements Serializable, RemotePlaylist {
     // Attributi
@@ -32,20 +29,20 @@ public class Playlist implements Serializable, RemotePlaylist {
     private String username;
 
     /**
-     * Costruttore per la creazione di un oggetto {@code Playlist} senza parametri.
-     * 
-     * @throws RemoteException se si verifica un errore durante la comunicazione.
+    * Creates an empty {@code Playlist} instance.
+    * 
+    * @throws RemoteException if a remote communication error occurs.
      */
     public Playlist() throws RemoteException {
         super();
     }
 
     /**
-     * Costruttore per la creazione di un oggetto Playlist con i parametri.
-     * 
-     * @param ID       ID della playlist.
-     * @param nome     nome della playlist.
-     * @param username username dell'utente proprietario della playlist.
+    * Creates a parameterized playlist instance.
+    * 
+    * @param ID       the playlist ID.
+    * @param nome     the playlist name.
+    * @param username the owner username.
      */
     public Playlist(int ID, String nome, String username) {
         this.ID = ID;
@@ -54,38 +51,37 @@ public class Playlist implements Serializable, RemotePlaylist {
     }
 
     /**
-     * Restituisce l'ID della playlist
-     * 
-     * @return ID della playlist.
+    * Returns the playlist ID.
+    * 
+    * @return the playlist ID.
      */
     public int getID() {
         return this.ID;
     }
 
     /**
-     * Restituisce il nome della playlist.
-     * 
-     * @return nome della playlist.
+    * Returns the playlist name.
+    * 
+    * @return the playlist name.
      */
     public String getNome() {
         return this.nome;
     }
 
     /**
-     * Restituisce l'username dell'utente proprietario della playlist.
-     * 
-     * @return username dell'utente proprietario della playlist.
+    * Returns the owner username.
+    * 
+    * @return the owner username.
      */
     public String getUsername() {
         return this.username;
     }
 
     /**
-     * Permette di memorizzare una playlist in archivio gestendo virtualmente
-     * l'univocità dell'ID.
-     * 
-     * @param nome     nome della playlist.
-     * @param username username dell'utente proprietario della playlist.
+    * Registers a playlist while preserving ID uniqueness.
+    * 
+    * @param nome     the playlist name.
+    * @param username the owner username.
      */
     public void RegistraPlaylist(String nome, String username) {
         String query = "INSERT INTO playlist (nome, username) VALUES (?, ?)";
@@ -102,10 +98,10 @@ public class Playlist implements Serializable, RemotePlaylist {
     }
 
     /**
-     * Permette di aggiungere una canzone alla playlist corrente.
-     * 
-     * @param idPlaylist ID della playlist.
-     * @param idCanzone ID della canzone da aggiungere alla playlist corrente.
+    * Adds a song to the current playlist.
+    * 
+    * @param idPlaylist the playlist ID.
+    * @param idCanzone the song ID.
      */
     public void addCanzone(int idPlaylist, String idCanzone) {
         String query = "INSERT INTO Appartiene (idPlaylist, idCanzone) VALUES (?, ?) ON CONFLICT DO NOTHING";
@@ -122,11 +118,11 @@ public class Playlist implements Serializable, RemotePlaylist {
     }
 
     /**
-     * Restituisce le canzoni di una determinata playlist.
-     * 
-     * @param idPlaylist ID della playlist.
-     * 
-     * @return canzoni della playlist.
+    * Returns the songs in a playlist.
+    * 
+    * @param idPlaylist the playlist ID.
+    * 
+    * @return the songs in the playlist.
      */
     public ArrayList<Canzone> getCanzoni(int idPlaylist) {
         ArrayList<Canzone> canzoni = new ArrayList<Canzone>();
@@ -151,10 +147,9 @@ public class Playlist implements Serializable, RemotePlaylist {
     }
 
     /**
-     * Override del metodo toString per la definizione di una {@code String}
-     * contente tutti i campi di Playlist.
-     * 
-     * @return {@code String} contenente tutti i dati della playlist.
+    * Returns a {@code String} containing all playlist data.
+    * 
+    * @return a {@code String} containing all playlist data.
      */
     @Override
     public String toString() {

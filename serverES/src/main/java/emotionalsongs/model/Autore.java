@@ -3,17 +3,16 @@ package emotionalsongs.model;
 import java.io.Serializable;
 
 /**
- * La classe Autore modella il concetto di autore di una canzone.
+ * Represents a song author.
  * 
- * Implementa {@code Serializable} per permettere la serializzazione e la
- * trasmissione dell'oggetto tra client e server.
+ * Implements {@code Serializable} so the object can be serialized and sent
+ * between client and server.
  * 
- * @author Bindella Mattia (748239, VA)
- * @author Riccardo Grazioli (748701, VA)
- * @author Davide Lo Mundo (748745, VA)
+ * @author Bindella Mattia
+ * @author Davide Lo Mundo
  * 
- * @version 2.0
- * @since 2023-09-02
+ * @version 3.0
+ * @since 2026-09-16
  */
 public class Autore implements Serializable {
     // Attributi
@@ -22,10 +21,10 @@ public class Autore implements Serializable {
     private String nome;
 
     /**
-     * Costruttore per la creazione di un oggetto {@code Autore} parametrizzato.
-     * 
-     * @param ID   ID dell'autore.
-     * @param nome nome dell'autore.
+    * Creates a parameterized {@code Autore} instance.
+    * 
+    * @param ID   the author ID.
+    * @param nome the author name.
      */
     public Autore(String ID, String nome) {
         this.ID = ID;
@@ -33,28 +32,27 @@ public class Autore implements Serializable {
     }
 
     /**
-     * Restituisce l'ID dell'autore.
-     * 
-     * @return ID dell'autore.
+    * Returns the author ID.
+    * 
+    * @return the author ID.
      */
     public String getID() {
         return this.ID;
     }
 
     /**
-     * Restituisce il nome dell'autore.
-     * 
-     * @return nome dell'autore.
+    * Returns the author name.
+    * 
+    * @return the author name.
      */
     public String getNome() {
         return this.nome;
     }
 
     /**
-     * Override del metodo toString per la definizione di una {@code String}
-     * contente tutti i dati dell'autore.
-     * 
-     * @return {@code String} contenente tutti i dati dell’indirizzo.
+    * Returns a {@code String} containing all author data.
+    * 
+    * @return a {@code String} containing all author data.
      */
     @Override
     public String toString() {

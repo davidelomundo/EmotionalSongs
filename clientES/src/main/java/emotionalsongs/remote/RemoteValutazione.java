@@ -5,25 +5,22 @@ import java.rmi.*;
 import emotionalsongs.model.Valutazione;
 
 /**
- * Interfaccia remota per le operazioni di {@link Valutazione}.
- * Estende l'interfaccia {@code Remote} per implementare l'RMI e permettere la
- * comunicazione remota tra client e server.
+ * Remote interface for {@link Valutazione} operations.
+ * Extends {@code Remote} to enable RMI communication between client and server.
  * 
- * @author Bindella Mattia (748239, VA)
- * @author Riccardo Grazioli (748701, VA)
- * @author Davide Lo Mundo (748745, VA)
+ * @author Bindella Mattia
+ * @author Davide Lo Mundo
  * 
- * @version 2.0
- * @since 2023-09-02
+ * @version 3.0
+ * @since 2026-09-16
  */
 public interface RemoteValutazione extends Remote {
     /**
-     * Restituisce un array di interi con la somma delle diverse emozioni registrate
-     * da una canzone.
+    * Returns the aggregated emotion counts for a song.
      *
-     * @param idCanzone id della canzone di cui si vogliono conoscere le emozioni.
-     * @return array di interi con la somma delle emozioni.
-     * @throws RemoteException errore nella comunicazione tra client e server.
+    * @param idCanzone the song ID.
+    * @return an integer array containing the emotion totals.
+    * @throws RemoteException if a remote communication error occurs.
      */
     public int[] getContEmozioni(String idCanzone) throws RemoteException;
 }

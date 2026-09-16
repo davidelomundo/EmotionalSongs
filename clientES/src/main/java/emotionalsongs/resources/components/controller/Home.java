@@ -26,15 +26,14 @@ import emotionalsongs.remote.RemoteUtente;
 import emotionalsongs.util.RemoteManager;
 
 /**
- * Classe per la gestione della pagina principale dell'applicazione.
- * Mostra le canzoni presenti nel database e permette di effettuare una ricerca.
+ * Handles the main application page.
+ * It shows the songs stored in the database and supports filtering.
  * 
- * @author Bindella Mattia (748239, VA)
- * @author Riccardo Grazioli (748701, VA)
- * @author Davide Lo Mundo (748745, VA)
+ * @author Bindella Mattia
+ * @author Davide Lo Mundo
  * 
- * @version 2.0
- * @since 2023-09-02
+ * @version 3.0
+ * @since 2026-09-16
  */
 public class Home implements Initializable {
     private BorderPane borderPane;
@@ -62,12 +61,11 @@ public class Home implements Initializable {
     private Utente utente;
 
     /**
-     * Costruttore per la creazione di un oggetto controller {@code Home}
-     * parametrizzato.
-     * 
-     * @param utente     L'utente attualmente connesso. Può essere null se nessun
-     *                   utente è connesso.
-     * @param borderPane Il {@code BorderPane} principale dell'applicazione.
+    * Creates the home controller.
+    *
+    * @param utente the currently authenticated user, or null when no user is
+    *               logged in.
+    * @param borderPane the application's main {@code BorderPane}.
      */
     public Home(Utente utente, BorderPane borderPane) {
         this.utente = utente;
@@ -75,20 +73,18 @@ public class Home implements Initializable {
     }
 
     /**
-     * Metodo chiamato dopo che l'elemento radice FXML è stato processato.
-     * 
-     * @param location  L'URL utilizzato per risolvere i percorsi relativi
-     *                  dell'oggetto root o null se l'oggetto root non è stato
-     *                  risolto.
-     * @param resources Il ResourceBundle che viene utilizzato per localizzare
-     *                  gli oggetti root, o null se l'oggetto root non è stato
-     *                  localizzato.
+    * Called after the FXML root has been processed.
+    *
+    * @param location the URL used to resolve relative paths for the root object,
+    *                 or null when unavailable.
+    * @param resources the resource bundle used for localization, or null when
+    *                  unavailable.
      */
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-        cbFiltro.getItems().addAll("Titolo", "Autore e anno");
+        cbFiltro.getItems().addAll("Title", "Author and year");
         if (utente != null) {
-            // Crea una nuova colonna
+            // Add a dedicated sidebar column for logged-in users.
             ColumnConstraints nuovaColonna = new ColumnConstraints();
             nuovaColonna.setPercentWidth(20);
             gpLegenda.getColumnConstraints().add(nuovaColonna);
@@ -96,7 +92,7 @@ public class Home implements Initializable {
         loadSongs();
     }
 
-    // Carica le canzoni nello scrollpane.
+    // Loads the songs into the scroll pane.
     private void loadSongs() {
         ArrayList<Canzone> canzoni = retrieveCanzoni();
 
@@ -105,7 +101,7 @@ public class Home implements Initializable {
             loadRowSong(canzoni.indexOf(canzone) + 1 + offset, canzone);
     }
 
-    // Recupera le canzoni dal database.
+    // Retrieves songs from the database.
     private ArrayList<Canzone> retrieveCanzoni() {
         ArrayList<Canzone> canzoni = new ArrayList<>();
         try {
@@ -116,7 +112,7 @@ public class Home implements Initializable {
         return canzoni;
     }
 
-    // Carica una riga di canzone.
+    // Loads a single song row.
     private void loadRowSong(int numero, Canzone canzone) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/components/rowSong.fxml"));
@@ -133,7 +129,7 @@ public class Home implements Initializable {
         }
     }
 
-    // Scorre le canzoni in avanti aumentando l'offset.
+    // Moves forward through the song list by increasing the offset.
     @FXML
     private void onClickNext() throws RemoteException, SQLException {
         offset += LIMIT;
@@ -144,7 +140,7 @@ public class Home implements Initializable {
 
     }
 
-    // Scorre le canzoni indietro diminuendo l'offset.
+    // Moves backward through the song list by decreasing the offset.
     @FXML
     private void onClickPrevious() throws RemoteException, SQLException {
         if (offset >= LIMIT) {
@@ -156,7 +152,7 @@ public class Home implements Initializable {
         }
     }
 
-    // Gestisce la ricerca di una canzone.
+    // Handles song search.
     @FXML
     private void onKeyRicerca(KeyEvent event) throws RemoteException, SQLException {
         if (event.getCode() == KeyCode.ENTER) {
@@ -164,29 +160,29 @@ public class Home implements Initializable {
         }
     }
 
-    // Gestisce la selezione del filtro di ricerca.
+    // Handles selection of the search filter.
     @FXML
     private void setFiltro() {
         String selectedItem = cbFiltro.getSelectionModel().getSelectedItem();
 
-        tfTitolo.setVisible("Titolo".equals(selectedItem));
-        tfNomeAutore.setVisible("Autore e anno".equals(selectedItem));
-        tfAnno.setVisible("Autore e anno".equals(selectedItem));
+        tfTitolo.setVisible("Title".equals(selectedItem));
+        tfNomeAutore.setVisible("Author and year".equals(selectedItem));
+        tfAnno.setVisible("Author and year".equals(selectedItem));
     }
 
-    // Cambio di colore del testo del bottone quando il cursore entra.
+    // Changes the button text color when the pointer enters.
     @FXML
     private void onMouseEntered(MouseEvent event) {
         animateTextColorChange((Button) event.getSource(), Color.WHITE);
     }
 
-    // Cambio di colore del testo del bottone quando il cursore esce.
+    // Changes the button text color when the pointer exits.
     @FXML
     private void onMouseExited(MouseEvent event) {
         animateTextColorChange((Button) event.getSource(), Color.BLACK);
     }
 
-    // Animazione per il cambio di colore del testo del bottone.
+    // Animates the button text color transition.
     private void animateTextColorChange(Button button, Color targetColor) {
         Timeline timeline = new Timeline(
                 new KeyFrame(Duration.ZERO, new KeyValue(button.textFillProperty(), button.getTextFill())),
@@ -194,11 +190,10 @@ public class Home implements Initializable {
         timeline.play();
     }
 
-    // Carica le canzoni con il filtro. 
-    private void loadSongsWithFilter() throws RemoteException
-    {
+    // Loads songs using the selected filter.
+    private void loadSongsWithFilter() throws RemoteException {
         ArrayList<Canzone> canzoni = new ArrayList<>();
-        if (cbFiltro.getSelectionModel().getSelectedItem().equals("Titolo"))
+        if (cbFiltro.getSelectionModel().getSelectedItem().equals("Title"))
             canzoni = remoteCanzone.cercaBranoMusicale(tfTitolo.getText(), offset, LIMIT);
         else
             canzoni = remoteCanzone.cercaBranoMusicale(tfNomeAutore.getText(), Integer.parseInt(tfAnno.getText()), offset, LIMIT);

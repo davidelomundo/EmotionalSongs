@@ -1,0 +1,43 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: emotionalsongs-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: dbES
+      POSTGRES_USER: emotionalsongs
+      POSTGRES_PASSWORD: emotionalsongs
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U emotionalsongs -d dbES"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  server:
+    build:
+      context: .
+      dockerfile: docker/server/Dockerfile
+    container_name: emotionalsongs-server
+    restart: unless-stopped
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/dbES
+      DB_USERNAME: emotionalsongs
+      DB_PASSWORD: emotionalsongs
+      RMI_HOSTNAME: localhost
+    ports:
+      - "1099:1099"
+      - "1100:1100"
+      - "1101:1101"
+      - "1102:1102"
+      - "1103:1103"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  postgres-data:

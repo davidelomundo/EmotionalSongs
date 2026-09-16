@@ -3,18 +3,16 @@ package emotionalsongs.model;
 import java.io.Serializable;
 
 /**
- * La classe Indirizzo modella il concetto di indirizzo come contenitore di dati
- * relativi ad un indirizzo.
+ * Represents an address as a data container.
  * 
- * Implementa {@code Serializable} per permettere la serializzazione e la
- * trasmissione dell'oggetto tra client e server.
+ * Implements {@code Serializable} so the object can be serialized and sent
+ * between client and server.
  * 
- * @author Bindella Mattia (748239, VA)
- * @author Riccardo Grazioli (748701, VA)
- * @author Davide Lo Mundo (748745, VA)
+ * @author Bindella Mattia
+ * @author Davide Lo Mundo
  * 
- * @version 2.0
- * @since 2023-09-02
+ * @version 3.0
+ * @since 2026-09-16
  */
 public class Indirizzo implements Serializable {
     // Attributi
@@ -26,16 +24,15 @@ public class Indirizzo implements Serializable {
     protected String provincia;
 
     /**
-     * Costruttore per la creazione di un oggetto {@code Indirizzo} parametrizzato.
-     * 
-     * @param via       via dell’indirizzo.
-     * @param civico    numero civico dell’indirizzo.
-     * @param cap       CAP dell’indirizzo.
-     * @param comune    comune dell’indirizzo.
-     * @param provincia provincia dell’indirizzo (sigla).
-     * 
-     * @throws IllegalArgumentException nel caso in cui i parametri non siano
-     *                                  validi.
+    * Creates a parameterized {@code Indirizzo} instance.
+    * 
+    * @param via       the street name.
+    * @param civico    the street number.
+    * @param cap       the ZIP code.
+    * @param comune    the city.
+    * @param provincia the province code.
+    * 
+    * @throws IllegalArgumentException if the provided parameters are invalid.
      */
     public Indirizzo(String via, int civico, String cap, String comune, String provincia)
             throws IllegalArgumentException {
@@ -58,55 +55,54 @@ public class Indirizzo implements Serializable {
     }
 
     /**
-     * Restituisce la via dell’indirizzo.
-     * 
-     * @return via dell’indirizzo.
+    * Returns the street name.
+    * 
+    * @return the street name.
      */
     public String getVia() {
         return this.via;
     }
 
     /**
-     * Restituisce il numero civico dell’indirizzo.
-     * 
-     * @return numero civico dell’indirizzo.
+    * Returns the street number.
+    * 
+    * @return the street number.
      */
     public int getCivico() {
         return this.civico;
     }
 
     /**
-     * Restituisce il CAP dell’indirizzo.
-     * 
-     * @return CAP dell’indirizzo.
+    * Returns the ZIP code.
+    * 
+    * @return the ZIP code.
      */
     public String getCap() {
         return this.cap;
     }
 
     /**
-     * Restituisce il comune dell’indirizzo.
-     * 
-     * @return comune dell’indirizzo.
+    * Returns the city.
+    * 
+    * @return the city.
      */
     public String getComune() {
         return this.comune;
     }
 
     /**
-     * Restituisce la provincia dell’indirizzo (sigla).
-     * 
-     * @return provincia dell’indirizzo.
+    * Returns the province code.
+    * 
+    * @return the province code.
      */
     public String getProvincia() {
         return this.provincia;
     }
 
     /**
-     * Override del metodo toString per la definizione di una {@code String}
-     * contente tutti i dati di Indirizzo.
-     * 
-     * @return {@code String} contenente tutti i dati dell’indirizzo.
+    * Returns a {@code String} containing all address data.
+    * 
+    * @return a {@code String} containing all address data.
      */
     @Override
     public String toString() {

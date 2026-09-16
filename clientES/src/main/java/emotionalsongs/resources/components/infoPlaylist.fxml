@@ -41,19 +41,19 @@
                  <RowConstraints maxHeight="50.0" minHeight="50.0" vgrow="SOMETIMES" />
                </rowConstraints>
                 <children>
-                   <Label text="Numero">
+                   <Label text="No.">
                       <padding>
                          <Insets left="5.0" />
                       </padding></Label>
                    <VBox alignment="CENTER_LEFT" GridPane.columnIndex="1">
                       <children>
-                         <Label text="Titolo" />
-                         <Label text="Autore" />
+                         <Label text="Title" />
+                         <Label text="Author" />
                       </children>
                    </VBox>
-                   <Label text="Data" GridPane.columnIndex="2" />
-                   <Label text="Durata" GridPane.columnIndex="3" />
-                   <Label text="Emozione" GridPane.columnIndex="4" />
+                   <Label text="Date" GridPane.columnIndex="2" />
+                   <Label text="Duration" GridPane.columnIndex="3" />
+                   <Label text="Emotion" GridPane.columnIndex="4" />
                 </children>
              </GridPane>
             <ScrollPane fitToHeight="true" fitToWidth="true" hbarPolicy="NEVER" minHeight="200.0" GridPane.rowIndex="2">

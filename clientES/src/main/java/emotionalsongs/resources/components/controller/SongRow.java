@@ -27,12 +27,11 @@ import emotionalsongs.util.RemoteManager;
 /**
  * Classe per la gestione della riga di una canzone.
  * 
- * @author Bindella Mattia (748239, VA)
- * @author Riccardo Grazioli (748701, VA)
- * @author Davide Lo Mundo (748745, VA)
+ * @author Bindella Mattia
+ * @author Davide Lo Mundo
  * 
- * @version 2.0
- * @since 2023-09-02
+ * @version 3.0
+ * @since 2026-09-16
  */
 public class SongRow implements Initializable {
     private BorderPane borderPane;
@@ -97,7 +96,7 @@ public class SongRow implements Initializable {
                 }
             }
             if (isEmpty) {
-                lbEmozione.setText("Nessuna emozione");
+                lbEmozione.setText("No emotion");
             } else {
 
                 int max = 0;
@@ -163,7 +162,7 @@ public class SongRow implements Initializable {
             joiner.add(autore.getNome());
         String autoriString = joiner.toString();
 
-        lbAutore.setText(autoriString.isEmpty() ? "Nessun autore disponibile" : autoriString);
+        lbAutore.setText(autoriString.isEmpty() ? "No author available" : autoriString);
 
         lbData.setText(canzone.getData());
         lbDurata.setText(canzone.getDurata());

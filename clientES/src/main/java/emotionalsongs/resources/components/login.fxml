@@ -34,12 +34,12 @@
             <Font size="16.0" />
          </font>
       </Button>
-      <Label fx:id="lbError" alignment="CENTER" text="*Errore: credenziali errate!" textFill="RED" visible="false" GridPane.halignment="CENTER">
+      <Label fx:id="lbError" alignment="CENTER" text="*Error: invalid credentials!" textFill="RED" visible="false" GridPane.halignment="CENTER">
          <font>
             <Font size="14.0" />
          </font>
       </Label>
-      <Label text="Accedi ad EmotionalSongs" textAlignment="CENTER" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER">
+      <Label text="Sign in to EmotionalSongs" textAlignment="CENTER" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER">
          <font>
             <Font size="21.0" />
          </font>

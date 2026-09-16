@@ -21,12 +21,12 @@
                         <Font size="18.0" />
                      </font>
                   </Button>
-                  <Button fx:id="btnAccount" mnemonicParsing="false" onMouseClicked="#onClickLogin" onMouseEntered="#onMouseEnteredHome" onMouseExited="#onMouseExitedHome" text="Accedi">
+                  <Button fx:id="btnAccount" mnemonicParsing="false" onMouseClicked="#onClickLogin" onMouseEntered="#onMouseEnteredHome" onMouseExited="#onMouseExitedHome" text="Log in">
                      <font>
                         <Font size="18.0" />
                      </font>
                   </Button>
-                  <Button fx:id="btnLogout" mnemonicParsing="false" onMouseClicked="#onClickLogout" onMouseEntered="#onMouseEnteredHome" onMouseExited="#onMouseExitedHome" text="Logout" visible="false">
+                  <Button fx:id="btnLogout" mnemonicParsing="false" onMouseClicked="#onClickLogout" onMouseEntered="#onMouseEnteredHome" onMouseExited="#onMouseExitedHome" text="Log out" visible="false">
                      <font>
                         <Font size="18.0" />
                      </font>
@@ -35,7 +35,7 @@
             </VBox>
             <VBox alignment="TOP_CENTER" prefHeight="200.0" prefWidth="100.0" spacing="5.0" VBox.vgrow="ALWAYS">
                <children>
-                  <Label text="Le tue playlist" textFill="WHITE">
+                  <Label text="Your playlists" textFill="WHITE">
                      <font>
                         <Font size="18.0" />
                      </font>
@@ -43,7 +43,7 @@
                         <Insets />
                      </VBox.margin>
                   </Label>
-                  <TextField fx:id="tbCreaPlaylist" onKeyPressed="#onKeyNewPlaylist" promptText="Crea playlist" />
+                  <TextField fx:id="tbCreaPlaylist" onKeyPressed="#onKeyNewPlaylist" promptText="Create playlist" />
                   <ScrollPane fitToHeight="true" fitToWidth="true" hbarPolicy="NEVER" prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: trasparent;" VBox.vgrow="ALWAYS">
                      <content>
                         <VBox fx:id="vBox" alignment="TOP_CENTER" spacing="10.0" />

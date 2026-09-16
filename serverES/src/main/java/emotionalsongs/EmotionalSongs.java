@@ -4,25 +4,30 @@ import java.rmi.*;
 import java.rmi.registry.*;
 import java.rmi.server.UnicastRemoteObject;
 import java.sql.SQLException;
+import java.util.concurrent.CountDownLatch;
 
 import emotionalsongs.model.*;
 import emotionalsongs.util.DatabaseManager;
 
 /**
- * Classe principale del server. Si occupa di gestire le connessioni in entrata
- * e di creare un thread per ogni client connesso.
+ * Main entry point for the server. It initializes the database and exposes the
+ * remote services through the RMI registry.
  * 
  * Estende l'inferfaccia {@code UnicastRemoteObject} per lasciare che il server
  * possa essere raggiunto da client remoti.
  * 
- * @author Bindella Mattia (748239, VA)
- * @author Riccardo Grazioli (748701, VA)
- * @author Davide Lo Mundo (748745, VA)
+ * @author Bindella Mattia
+ * @author Davide Lo Mundo
  * 
- * @version 2.0
- * @since 2023-09-02
+ * @version 3.0
+ * @since 2026-09-16
  */
 public class EmotionalSongs extends UnicastRemoteObject {
+
+    private static final int UTENTE_PORT = 1100;
+    private static final int CANZONE_PORT = 1101;
+    private static final int PLAYLIST_PORT = 1102;
+    private static final int VALUTAZIONE_PORT = 1103;
 
 	private static Utente pUser = null;
 	private static Canzone pSong = null;
@@ -30,49 +35,54 @@ public class EmotionalSongs extends UnicastRemoteObject {
 	private static Valutazione pValues = null;
 
     /**
-     * Costruttore della classe App.
-     * 
-     * @throws RemoteException se si verifica un errore durante la comunicazione
-     *                         remota.
+     * Creates the server application.
+     *
+     * @throws RemoteException if a remote communication error occurs.
      */
     protected EmotionalSongs() throws RemoteException {
         super();
     }
 
     /**
-     * Metodo main del server. Si occupa di inizializzare il database e di cercare i
-     * servizi RMI.
-     * 
-     * @param args argomenti passati da riga di comando.
-     * @throws SQLException    se si verifica un errore durante l'inizializzazione
-     *                         del database.
-     * @throws RemoteException se si verifica un errore durante la comunicazione
-     *                         remota.
+     * Starts the server process.
+     *
+     * @param args command-line arguments.
+     * @throws SQLException if database initialization fails.
+     * @throws RemoteException if RMI initialization fails.
      */
     public static void main(String[] args) throws SQLException, RemoteException {
+        System.setProperty("java.rmi.server.hostname",
+                System.getenv().getOrDefault("RMI_HOSTNAME", "localhost"));
         DatabaseManager.initialize();
-        try {
-			
-			pUser = new Utente();
-			pSong = new Canzone();
-			pPlaylist = new Playlist();
-			pValues = new Valutazione();
-			
-			
-            Registry registry = LocateRegistry.createRegistry(Registry.REGISTRY_PORT);
-            registry.rebind("Utente", (Remote) UnicastRemoteObject.exportObject(pUser, 0));
-            registry.rebind("Canzone", (Remote) UnicastRemoteObject.exportObject(pSong, 0));
-            registry.rebind("Playlist", (Remote) UnicastRemoteObject.exportObject(pPlaylist, 0));
-            registry.rebind("Valutazione", (Remote) UnicastRemoteObject.exportObject(pValues, 0));
 
-            // Mantiene il server in esecuzione
-            System.out.println("Server RMI in attesa di richieste...");
-            while (true) {
-                Thread.sleep(100);
+        Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+            try {
+                DatabaseManager.shutdown();
+            } catch (SQLException e) {
+                e.printStackTrace();
             }
+        }));
+
+        try {
+            Registry registry = LocateRegistry.createRegistry(Registry.REGISTRY_PORT);
+            pUser = new Utente();
+            pSong = new Canzone();
+            pPlaylist = new Playlist();
+            pValues = new Valutazione();
+
+            registry.rebind("Utente", bindRemote(pUser, UTENTE_PORT));
+            registry.rebind("Canzone", bindRemote(pSong, CANZONE_PORT));
+            registry.rebind("Playlist", bindRemote(pPlaylist, PLAYLIST_PORT));
+            registry.rebind("Valutazione", bindRemote(pValues, VALUTAZIONE_PORT));
+
+            System.out.println("Server RMI in attesa di richieste...");
+            new CountDownLatch(1).await();
         } catch (InterruptedException e) {
-            e.printStackTrace();
+            Thread.currentThread().interrupt();
         }
-        DatabaseManager.shutdown();
+    }
+
+    private static Remote bindRemote(Remote remote, int port) throws RemoteException {
+        return (Remote) UnicastRemoteObject.exportObject(remote, port);
     }
 }

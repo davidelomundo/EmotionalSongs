@@ -28,17 +28,16 @@ import emotionalsongs.model.Utente;
 import emotionalsongs.model.Indirizzo;
 
 /**
- * Classe per la gestione della pagina di registrazione.
- * Permette di effettuare la registrazione e di accedere alla pagina principale
- * dell'applicazione.
- * In caso di errore, mostra un messaggio di errore.
+ * Handles the registration page.
+ * It creates a new user account and opens the main application window when the
+ * registration is successful.
+ * If an error occurs, it displays an error message.
  * 
- * @author Bindella Mattia (748239, VA)
- * @author Riccardo Grazioli (748701, VA)
- * @author Davide Lo Mundo (748745, VA)
+ * @author Bindella Mattia
+ * @author Davide Lo Mundo
  * 
- * @version 2.0
- * @since 2023-09-02
+ * @version 3.0
+ * @since 2026-09-16
  */
 public class Registrazione implements Initializable {
     @FXML
@@ -71,8 +70,7 @@ public class Registrazione implements Initializable {
      */
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-        // Metodo chiamato quando l'interfaccia grafica è stata caricata
-        // Puoi eseguire inizializzazioni qui
+        // Initialize the fade transition once the view is loaded.
         fadeIn.setNode(lbErrori);
         fadeIn.setFromValue(0.0);
         fadeIn.setToValue(1.0);
@@ -80,8 +78,7 @@ public class Registrazione implements Initializable {
         fadeIn.setAutoReverse(false);
     }
 
-    // Metodo per la gestione della registrazione. Prende tutti i valori, ne
-    // verifica la correttezza, e crea il nuovo utente.
+    // Handles registration by collecting, validating, and submitting the form.
     @FXML
     private void handleSignIn() throws SQLException {
         lbErrori.setVisible(false);
@@ -104,7 +101,7 @@ public class Registrazione implements Initializable {
             String result = remoteUtente.Registrazione(utente);
             if (result == null) {
 
-                // Carica la pagina principale
+                // Open the main application window.
                 FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/primary.fxml"));
                 Primary controller = new Primary(utente);
                 loader.setController(controller);
@@ -114,7 +111,7 @@ public class Registrazione implements Initializable {
                 stage.initModality(Modality.APPLICATION_MODAL);
                 stage.setTitle("EmotionalSongs");
 
-                // Ottenimento delle dimensioni dello schermo
+                // Use the screen dimensions to size the window proportionally.
                 Screen screen = Screen.getPrimary();
                 double screenWidth = screen.getBounds().getWidth();
                 double screenHeight = screen.getBounds().getHeight();
@@ -134,19 +131,19 @@ public class Registrazione implements Initializable {
         }
     }
 
-    // Cambio di colore del testo del bottone quando il cursore entra.
+    // Changes the button text color when the pointer enters.
     @FXML
     private void onMouseEntered(MouseEvent event) {
         animateTextColorChange((Button) event.getSource(), Color.WHITE);
     }
 
-    // Cambio di colore del testo del bottone quando il cursore esce.
+    // Changes the button text color when the pointer exits.
     @FXML
     private void onMouseExited(MouseEvent event) {
         animateTextColorChange((Button) event.getSource(), Color.BLACK);
     }
 
-    // Animazione per il cambio di colore del testo del bottone.
+    // Animates the button text color transition.
     private void animateTextColorChange(Button button, Color targetColor) {
         Timeline timeline = new Timeline(
                 new KeyFrame(Duration.ZERO, new KeyValue(button.textFillProperty(), button.getTextFill())),
@@ -154,7 +151,7 @@ public class Registrazione implements Initializable {
         timeline.play();
     }
 
-    // Mostra un messaggio di errore
+    // Displays an error message.
     private void showErrorMessage(String message) {
         if (!lbErrori.isVisible()) {
             lbErrori.setText(message);

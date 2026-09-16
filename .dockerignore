@@ -1,0 +1,9 @@
+**/target
+**/.git
+**/.idea
+**/.vscode
+**/doc/javadoc
+**/build
+**/out
+**/.DS_Store
+config.env

@@ -24,12 +24,11 @@ import emotionalsongs.util.RemoteManager;
 /**
  * Classe per la gestione della pagina di modifica dei dati dell'utente.
  * 
- * @author Bindella Mattia (748239, VA)
- * @author Riccardo Grazioli (748701, VA)
- * @author Davide Lo Mundo (748745, VA)
+ * @author Bindella Mattia
+ * @author Davide Lo Mundo
  * 
- * @version 2.0
- * @since 2023-09-02
+ * @version 3.0
+ * @since 2026-09-16
  */
 public class Account implements Initializable {
 
@@ -127,20 +126,20 @@ public class Account implements Initializable {
                             this.utente.getEmail(), BCrypt.hashpw(newPassword, BCrypt.gensalt()),
                             this.utente.getUsername());
                 } else {
-                    showResultMessage("Le password non coincidono", Color.RED);
+                    showResultMessage("The passwords do not match", Color.RED);
                     return;
                 }
             }
 
             String result = remoteUtente.update(utente);
             if (result == null) {
-                showResultMessage("Modifiche effettuate con successo", Color.GREEN);
+                showResultMessage("Changes saved successfully", Color.GREEN);
                 primary.setUtente(utente);
             } else {
-                showResultMessage("Errore: " + result, Color.RED);
+                showResultMessage("Error: " + result, Color.RED);
             }
         } catch (NumberFormatException e) {
-            showResultMessage("Il numero civico deve essere un numero valido", Color.RED);
+            showResultMessage("The street number must be a valid number", Color.RED);
         }
     }
 

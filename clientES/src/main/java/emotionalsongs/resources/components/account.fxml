@@ -15,8 +15,8 @@
 
 <AnchorPane id="AnchorPane" minHeight="332.0" minWidth="435.0" prefHeight="440.0" prefWidth="435.0" xmlns="http://javafx.com/javafx/18" xmlns:fx="http://javafx.com/fxml/1"> 
     <children>
-    <!--parte destra, titoletto e textfields per l'inserimento dei dati utente-->
-      <Label fx:id="lTitle" alignment="CENTER" layoutX="151.0" layoutY="20.0" style="-fx-alignment: center;" text="Dettagli Account" textAlignment="CENTER" AnchorPane.leftAnchor="5.0" AnchorPane.rightAnchor="5.0">
+   <!-- Account details form -->
+   <Label fx:id="lTitle" alignment="CENTER" layoutX="151.0" layoutY="20.0" style="-fx-alignment: center;" text="Account details" textAlignment="CENTER" AnchorPane.leftAnchor="5.0" AnchorPane.rightAnchor="5.0">
          <font>
             <Font size="20.0" />
          </font>
@@ -38,45 +38,45 @@
                   <RowConstraints minHeight="10.0" percentHeight="20.0" valignment="CENTER" vgrow="ALWAYS" />
               </rowConstraints>
                <children>
-                  <TextField fx:id="tfName" prefHeight="35.0" prefWidth="130.0" promptText="First Name" style="-fx-border-radius: 5px;" GridPane.halignment="RIGHT" GridPane.hgrow="ALWAYS" GridPane.valignment="CENTER" GridPane.vgrow="ALWAYS">
+                  <TextField fx:id="tfName" prefHeight="35.0" prefWidth="130.0" promptText="First name" style="-fx-border-radius: 5px;" GridPane.halignment="RIGHT" GridPane.hgrow="ALWAYS" GridPane.valignment="CENTER" GridPane.vgrow="ALWAYS">
                      <GridPane.margin>
                         <Insets left="100.0" right="20.0" />
                      </GridPane.margin>
                   </TextField>
-                  <TextField fx:id="tfSecondName" prefHeight="35.0" prefWidth="130.0" promptText="Second Name" style="-fx-border-radius: 5;" GridPane.columnIndex="1" GridPane.halignment="LEFT">
+                  <TextField fx:id="tfSecondName" prefHeight="35.0" prefWidth="130.0" promptText="Last name" style="-fx-border-radius: 5;" GridPane.columnIndex="1" GridPane.halignment="LEFT">
                      <GridPane.margin>
                         <Insets left="20.0" right="100.0" />
                      </GridPane.margin>
                   </TextField>
-                  <TextField fx:id="tfCodFisc" maxWidth="1.7976931348623157E308" prefHeight="35.0" prefWidth="130.0" promptText="CodFisc" style="-fx-border-radius: 5;" GridPane.columnSpan="2" GridPane.halignment="RIGHT" GridPane.rowIndex="1">
+                  <TextField fx:id="tfCodFisc" maxWidth="1.7976931348623157E308" prefHeight="35.0" prefWidth="130.0" promptText="Tax ID" style="-fx-border-radius: 5;" GridPane.columnSpan="2" GridPane.halignment="RIGHT" GridPane.rowIndex="1">
                      <GridPane.margin>
                         <Insets left="100.0" right="100.0" />
                      </GridPane.margin>
                   </TextField>
-                  <TextField fx:id="tfVia" maxWidth="170.0" prefHeight="35.0" prefWidth="130.0" promptText="Via" style="-fx-border-radius: 5;" GridPane.halignment="RIGHT" GridPane.rowIndex="2">
+                  <TextField fx:id="tfVia" maxWidth="170.0" prefHeight="35.0" prefWidth="130.0" promptText="Street" style="-fx-border-radius: 5;" GridPane.halignment="RIGHT" GridPane.rowIndex="2">
                      <GridPane.margin>
                         <Insets right="2.0" />
                      </GridPane.margin>
                   </TextField>
                   <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
                      <children>
-                        <TextField fx:id="tfCivico" maxWidth="80.0" prefHeight="35.0" prefWidth="101.0" promptText="Civico" style="-fx-border-radius: 5;">
+                        <TextField fx:id="tfCivico" maxWidth="80.0" prefHeight="35.0" prefWidth="101.0" promptText="Number" style="-fx-border-radius: 5;">
                            <padding>
                               <Insets left="5.0" />
                            </padding>
                         </TextField>
-                        <TextField fx:id="tfCap" maxWidth="80.0" prefHeight="35.0" prefWidth="130.0" promptText="Cap" style="-fx-border-radius: 5;" />
+                        <TextField fx:id="tfCap" maxWidth="80.0" prefHeight="35.0" prefWidth="130.0" promptText="ZIP" style="-fx-border-radius: 5;" />
                      </children>
                      <GridPane.margin>
                         <Insets left="2.0" />
                      </GridPane.margin>
                   </HBox>
-                  <TextField fx:id="tfComune" maxWidth="170.0" prefHeight="35.0" prefWidth="130.0" promptText="Comune" style="-fx-border-radius: 5;" GridPane.halignment="RIGHT" GridPane.rowIndex="3">
+                  <TextField fx:id="tfComune" maxWidth="170.0" prefHeight="35.0" prefWidth="130.0" promptText="City" style="-fx-border-radius: 5;" GridPane.halignment="RIGHT" GridPane.rowIndex="3">
                      <GridPane.margin>
                         <Insets right="2.0" />
                      </GridPane.margin>
                   </TextField>
-                  <TextField fx:id="tfProvincia" maxWidth="170.0" prefHeight="35.0" prefWidth="130.0" promptText="Provincia" style="-fx-border-radius: 5;" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.rowIndex="3">
+                  <TextField fx:id="tfProvincia" maxWidth="170.0" prefHeight="35.0" prefWidth="130.0" promptText="Province" style="-fx-border-radius: 5;" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.rowIndex="3">
                      <GridPane.margin>
                         <Insets left="2.0" />
                      </GridPane.margin>
@@ -91,7 +91,7 @@
                      <GridPane.margin>
                         <Insets left="5.0" right="25.0" />
                      </GridPane.margin></PasswordField>
-                  <Label text="Modifica Password" GridPane.columnSpan="2" GridPane.rowIndex="5">
+                  <Label text="Change password" GridPane.columnSpan="2" GridPane.rowIndex="5">
                      <font>
                         <Font size="16.0" />
                      </font>
@@ -100,7 +100,7 @@
             </GridPane>
          </children>
       </AnchorPane>
-      <Button alignment="CENTER" layoutX="168.0" layoutY="388.0" maxHeight="40.0" mnemonicParsing="false" onMouseClicked="#update" onMouseEntered="#onMouseEntered" onMouseExited="#onMouseExited" style="-fx-background-color: #00c0f1; -fx-background-radius: 50;" text="Salva modifiche" AnchorPane.bottomAnchor="30.0" AnchorPane.leftAnchor="100.0" AnchorPane.rightAnchor="100.0" />
+      <Button alignment="CENTER" layoutX="168.0" layoutY="388.0" maxHeight="40.0" mnemonicParsing="false" onMouseClicked="#update" onMouseEntered="#onMouseEntered" onMouseExited="#onMouseExited" style="-fx-background-color: #00c0f1; -fx-background-radius: 50;" text="Save changes" AnchorPane.bottomAnchor="30.0" AnchorPane.leftAnchor="100.0" AnchorPane.rightAnchor="100.0" />
       <Label fx:id="lbResult" layoutX="48.0" layoutY="55.0" text="Label" textFill="RED" visible="false" />
     </children>
 </AnchorPane>

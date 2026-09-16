@@ -8,34 +8,36 @@ import java.sql.Connection;
 import java.sql.SQLException;
 
 /**
- * Classe per la gestione del database tramite HikariCP. Si occupa di
- * inizializzare la pool di connessioni e di fornire i metodi per l'ottenimento
- * e la chiusura di una connessione. Per una questione di sicurezza, le
- * credenziali per l'accesso al database vengono caricate da un file .env.
+ * Manages the database connection pool through HikariCP. Database credentials
+ * are loaded from environment variables or from config.env when available.
  * 
- * @author Bindella Mattia (748239, VA)
- * @author Riccardo Grazioli (748701, VA)
- * @author Davide Lo Mundo (748745, VA)
+ * @author Bindella Mattia
+ * @author Davide Lo Mundo
  * 
- * @version 2.0
- * @since 2023-09-02
+ * @version 3.0
+ * @since 2026-09-16
  */
-public class DatabaseManager {
+public final class DatabaseManager {
     private static HikariDataSource dataSource;
+
+    private DatabaseManager() {
+    }
 
     /**
      * Metodo per l'inizializzazione della pool di connessioni.
      * 
      * @throws SQLException se si verifica un errore durante l'inizializzazione.
      */
-    public static void initialize() throws SQLException {
-        HikariConfig config = new HikariConfig();
+    public static synchronized void initialize() throws SQLException {
+        if (dataSource != null) {
+            return;
+        }
 
-        // Caricamento delle variabili d'ambiente dal file .env
-        Dotenv dotenv = Dotenv.configure().filename("config.env").load();
-        config.setJdbcUrl(dotenv.get("DB_URL"));
-        config.setUsername(dotenv.get("DB_USERNAME"));
-        config.setPassword(dotenv.get("DB_PASSWORD"));
+        Dotenv dotenv = Dotenv.configure().ignoreIfMissing().filename("config.env").load();
+        HikariConfig config = new HikariConfig();
+        config.setJdbcUrl(resolveSetting("DB_URL", dotenv));
+        config.setUsername(resolveSetting("DB_USERNAME", dotenv));
+        config.setPassword(resolveSetting("DB_PASSWORD", dotenv));
 
         dataSource = new HikariDataSource(config);
     }
@@ -47,7 +49,10 @@ public class DatabaseManager {
      * @throws SQLException se si verifica un errore durante l'ottenimento della
      *                      connessione.
      */
-    public static Connection getConnection() throws SQLException {
+    public static synchronized Connection getConnection() throws SQLException {
+        if (dataSource == null) {
+            initialize();
+        }
         return dataSource.getConnection();
     }
 
@@ -59,7 +64,9 @@ public class DatabaseManager {
      *                      connessione.
      */
     public static void closeConnection(Connection connection) throws SQLException {
-        connection.close();
+        if (connection != null) {
+            connection.close();
+        }
     }
 
     /**
@@ -67,7 +74,24 @@ public class DatabaseManager {
      * 
      * @throws SQLException se si verifica un errore durante la chiusura della pool.
      */
-    public static void shutdown() throws SQLException {
-        dataSource.close();
+    public static synchronized void shutdown() throws SQLException {
+        if (dataSource != null) {
+            dataSource.close();
+            dataSource = null;
+        }
+    }
+
+    private static String resolveSetting(String key, Dotenv dotenv) throws SQLException {
+        String value = System.getenv(key);
+
+        if (value == null || value.isBlank()) {
+            value = dotenv.get(key);
+        }
+
+        if (value == null || value.isBlank()) {
+            throw new SQLException("Missing required database setting: " + key);
+        }
+
+        return value;
     }
 }

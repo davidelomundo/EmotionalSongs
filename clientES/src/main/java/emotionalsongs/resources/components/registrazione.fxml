@@ -14,8 +14,8 @@
 
 <AnchorPane id="AnchorPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="332.0" minWidth="435.0" prefHeight="440.0" prefWidth="435.0" xmlns="http://javafx.com/javafx/20.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="emotionalsongs.resources.components.controller.Registrazione"> 
     <children>
-    <!--parte destra, titoletto e textfields per l'inserimento dei dati utente-->
-      <Label fx:id="lTitle" alignment="CENTER" layoutX="42.0" layoutY="22.0" text="Completa tutti i campi per Registrarti ad EmotionalSongs" textAlignment="CENTER" textFill="#b3b3b3">
+         <!-- Right-side form fields for user data entry -->
+      <Label fx:id="lTitle" alignment="CENTER" layoutX="42.0" layoutY="22.0" text="Complete all fields to register on EmotionalSongs" textAlignment="CENTER" textFill="#b3b3b3">
          <font>
             <Font size="14.0" />
          </font>
@@ -35,16 +35,16 @@
             <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
         </rowConstraints>
          <children>
-            <TextField fx:id="tfName" maxWidth="170.0" prefHeight="35.0" prefWidth="130.0" promptText="First Name" style="-fx-border-radius: 5px;" GridPane.halignment="RIGHT" GridPane.valignment="CENTER">
+            <TextField fx:id="tfName" maxWidth="170.0" prefHeight="35.0" prefWidth="130.0" promptText="First name" style="-fx-border-radius: 5px;" GridPane.halignment="RIGHT" GridPane.valignment="CENTER">
                <GridPane.margin>
                   <Insets right="2.0" />
                </GridPane.margin></TextField>
-            <TextField fx:id="tfSecondName" maxWidth="170.0" prefHeight="35.0" prefWidth="130.0" promptText="Second Name" style="-fx-border-radius: 5;" GridPane.columnIndex="1" GridPane.halignment="LEFT">
+            <TextField fx:id="tfSecondName" maxWidth="170.0" prefHeight="35.0" prefWidth="130.0" promptText="Last name" style="-fx-border-radius: 5;" GridPane.columnIndex="1" GridPane.halignment="LEFT">
                <GridPane.margin>
                   <Insets left="2.0" />
                </GridPane.margin>
             </TextField>
-            <TextField fx:id="tfCodFisc" maxWidth="170.0" prefHeight="35.0" prefWidth="130.0" promptText="CodFisc" style="-fx-border-radius: 5;" GridPane.halignment="RIGHT" GridPane.rowIndex="1">
+            <TextField fx:id="tfCodFisc" maxWidth="170.0" prefHeight="35.0" prefWidth="130.0" promptText="Tax ID" style="-fx-border-radius: 5;" GridPane.halignment="RIGHT" GridPane.rowIndex="1">
                <GridPane.margin>
                   <Insets right="2.0" />
                </GridPane.margin>
@@ -57,27 +57,27 @@
             <TextField fx:id="tfUsername" maxWidth="300.0" prefHeight="35.0" prefWidth="130.0" promptText="Username" style="-fx-border-radius: 5px;" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="2" />
             <PasswordField fx:id="pfPassword" maxHeight="35.0" maxWidth="300.0" promptText="Password" style="-fx-border-radius: 5; visibility: 1;" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="3" />
             <Line endX="100.0" startX="-100.0" startY="-0.001665651798248291" style="-fx-opacity: 0.3;" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="4" />
-            <TextField fx:id="tfVia" maxWidth="170.0" prefHeight="35.0" prefWidth="130.0" promptText="Via" style="-fx-border-radius: 5;" GridPane.halignment="RIGHT" GridPane.rowIndex="5">
+            <TextField fx:id="tfVia" maxWidth="170.0" prefHeight="35.0" prefWidth="130.0" promptText="Street" style="-fx-border-radius: 5;" GridPane.halignment="RIGHT" GridPane.rowIndex="5">
                <GridPane.margin>
                   <Insets right="2.0" />
                </GridPane.margin>
             </TextField>
-            <TextField fx:id="tfCivico" maxWidth="80.0" prefHeight="35.0" prefWidth="101.0" promptText="Civico" style="-fx-border-radius: 5;" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.rowIndex="5">
+            <TextField fx:id="tfCivico" maxWidth="80.0" prefHeight="35.0" prefWidth="101.0" promptText="Number" style="-fx-border-radius: 5;" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.rowIndex="5">
                <GridPane.margin>
                   <Insets left="2.0" />
                </GridPane.margin>
             </TextField>
-            <TextField fx:id="tfCap" maxWidth="80.0" prefHeight="35.0" prefWidth="130.0" promptText="Cap" style="-fx-border-radius: 5;" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="5">
+            <TextField fx:id="tfCap" maxWidth="80.0" prefHeight="35.0" prefWidth="130.0" promptText="ZIP" style="-fx-border-radius: 5;" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="5">
                <GridPane.margin>
                   <Insets left="2.0" right="40.0" />
                </GridPane.margin>
             </TextField>
-            <TextField fx:id="tfComune" maxWidth="170.0" prefHeight="35.0" prefWidth="130.0" promptText="Comune" style="-fx-border-radius: 5;" GridPane.halignment="RIGHT" GridPane.rowIndex="6">
+            <TextField fx:id="tfComune" maxWidth="170.0" prefHeight="35.0" prefWidth="130.0" promptText="City" style="-fx-border-radius: 5;" GridPane.halignment="RIGHT" GridPane.rowIndex="6">
                <GridPane.margin>
                   <Insets right="2.0" />
                </GridPane.margin>
             </TextField>
-            <TextField fx:id="tfProvincia" maxWidth="170.0" prefHeight="35.0" prefWidth="130.0" promptText="Provincia" style="-fx-border-radius: 5;" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.rowIndex="6">
+            <TextField fx:id="tfProvincia" maxWidth="170.0" prefHeight="35.0" prefWidth="130.0" promptText="Province" style="-fx-border-radius: 5;" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.rowIndex="6">
                <GridPane.margin>
                   <Insets left="2.0" />
                </GridPane.margin>
@@ -85,9 +85,8 @@
          </children>
       </GridPane>
       
-            <!--Bottoni di conferma o uscita-->
-      <!--Sign In-->
-      <Button fx:id="btnConfirm" alignment="CENTER" contentDisplay="CENTER" layoutX="158.0" layoutY="379.0" mnemonicParsing="false" onMouseClicked="#handleSignIn" onMouseEntered="#onMouseEntered" onMouseExited="#onMouseExited" prefHeight="30.0" prefWidth="120.0" style="-fx-background-color: #00c0f1; -fx-background-radius: 50px;" text="Sign In">
+            <!-- Confirmation button -->
+            <Button fx:id="btnConfirm" alignment="CENTER" contentDisplay="CENTER" layoutX="158.0" layoutY="379.0" mnemonicParsing="false" onMouseClicked="#handleSignIn" onMouseEntered="#onMouseEntered" onMouseExited="#onMouseExited" prefHeight="30.0" prefWidth="120.0" style="-fx-background-color: #00c0f1; -fx-background-radius: 50px;" text="Sign up">
          <font>
             <Font size="16.0" />
          </font>

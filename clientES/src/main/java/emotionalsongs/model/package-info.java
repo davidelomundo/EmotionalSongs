@@ -1,10 +1,9 @@
 /**
- * Questo package contiene le classi che modellano e definiscono le entità
- * principali utilizzate nel sistema per rappresentare oggetti reali.
+ * This package contains the classes that model the main entities used by the
+ * system to represent real-world objects.
  * 
- * Le classi in questo package sono progettate per essere utilizzate per
- * rappresentare dati e concetti all'interno dell'applicazione e includono
- * metodi per manipolare e accedere a tali dati.
+ * The classes in this package are used to represent data and concepts within
+ * the application and provide methods to access and manipulate that data.
  * 
  * @see emotionalsongs.model.Autore
  * @see emotionalsongs.model.Canzone
@@ -13,12 +12,11 @@
  * @see emotionalsongs.model.Indirizzo
  * @see emotionalsongs.model.Valutazione
  * 
- * @author Bindella Mattia (748239, VA)
- * @author Riccardo Grazioli (748701, VA)
- * @author Davide Lo Mundo (748745, VA)
+ * @author Bindella Mattia
+ * @author Davide Lo Mundo
  * 
- * @version 2.0
- * @since 2023-09-02
+ * @version 3.0
+ * @since 2026-09-16
  * 
  */
 package emotionalsongs.model;

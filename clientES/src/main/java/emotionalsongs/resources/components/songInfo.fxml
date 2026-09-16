@@ -40,15 +40,15 @@
                         <RowConstraints minHeight="150.0" prefHeight="200.0" vgrow="SOMETIMES" />
                     </rowConstraints>
                      <children>
-                        <Label fx:id="lbTitolo" alignment="CENTER" contentDisplay="CENTER" style="-fx-alignment: CENTER;" text="Titolo della canzone" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.hgrow="ALWAYS" GridPane.vgrow="ALWAYS">
+                        <Label fx:id="lbTitolo" alignment="CENTER" contentDisplay="CENTER" style="-fx-alignment: CENTER;" text="Song title" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.hgrow="ALWAYS" GridPane.vgrow="ALWAYS">
                            <font>
                               <Font size="18.0" />
                            </font>
                         </Label>
                         <HBox prefHeight="100.0" prefWidth="200.0" GridPane.halignment="CENTER" GridPane.hgrow="ALWAYS" GridPane.rowIndex="1" GridPane.vgrow="ALWAYS">
                            <children>
-                              <Label text="Autore:  " />
-                              <Label fx:id="lbAutore" alignment="CENTER" text="Nome Autore" />
+                              <Label text="Author:  " />
+                              <Label fx:id="lbAutore" alignment="CENTER" text="Author name" />
                            </children>
                            <GridPane.margin>
                               <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
@@ -56,8 +56,8 @@
                         </HBox>
                         <HBox prefHeight="100.0" prefWidth="200.0" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.hgrow="ALWAYS" GridPane.rowIndex="1" GridPane.vgrow="ALWAYS">
                            <children>
-                              <Label text="Data:  " />
-                              <Label fx:id="lbData" text="data ">
+                              <Label text="Date:  " />
+                              <Label fx:id="lbData" text="date ">
                                  <HBox.margin>
                                     <Insets />
                                  </HBox.margin>
@@ -69,8 +69,8 @@
                         </HBox>
                         <HBox prefHeight="100.0" prefWidth="200.0" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.hgrow="ALWAYS" GridPane.rowIndex="1" GridPane.vgrow="ALWAYS">
                            <children>
-                              <Label text="Durata:  " />
-                              <Label fx:id="lbDurata" text="durata" />
+                              <Label text="Duration:  " />
+                              <Label fx:id="lbDurata" text="duration" />
                            </children>
                            <GridPane.margin>
                               <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
@@ -81,20 +81,20 @@
                             <CategoryAxis side="BOTTOM" />
                           </xAxis>
                           <yAxis>
-                            <NumberAxis label="Punteggio" side="LEFT" />
+                            <NumberAxis label="Score" side="LEFT" />
                           </yAxis>
                            <GridPane.margin>
                               <Insets bottom="5.0" left="5.0" right="20.0" top="5.0" />
                            </GridPane.margin>
                         </BarChart>
-                        <Label alignment="CENTER" contentDisplay="CENTER" style="-fx-alignment: CENTER;" text="Valutazione" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.hgrow="ALWAYS" GridPane.rowIndex="3" GridPane.valignment="CENTER" GridPane.vgrow="ALWAYS">
+                        <Label alignment="CENTER" contentDisplay="CENTER" style="-fx-alignment: CENTER;" text="Rating" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.hgrow="ALWAYS" GridPane.rowIndex="3" GridPane.valignment="CENTER" GridPane.vgrow="ALWAYS">
                            <font>
                               <Font size="25.0" />
                            </font>
                         </Label>
-                        <ComboBox fx:id="cbEmozione" prefWidth="150.0" promptText="Emozione" GridPane.halignment="CENTER" GridPane.hgrow="ALWAYS" GridPane.rowIndex="4" GridPane.vgrow="ALWAYS" />
-                        <ComboBox fx:id="cbVoto" prefWidth="150.0" promptText="Voto" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.hgrow="ALWAYS" GridPane.rowIndex="4" GridPane.vgrow="ALWAYS" />
-                        <Button fx:id="btnSalva" maxHeight="1.7976931348623157E308" maxWidth="100.0" mnemonicParsing="false" onMouseClicked="#salvaValutazione" onMouseEntered="#onMouseEntered" onMouseExited="#onMouseExited" style="-fx-background-color: #00c0f1;" text="Salva" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="5" />
+                        <ComboBox fx:id="cbEmozione" prefWidth="150.0" promptText="Emotion" GridPane.halignment="CENTER" GridPane.hgrow="ALWAYS" GridPane.rowIndex="4" GridPane.vgrow="ALWAYS" />
+                        <ComboBox fx:id="cbVoto" prefWidth="150.0" promptText="Score" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.hgrow="ALWAYS" GridPane.rowIndex="4" GridPane.vgrow="ALWAYS" />
+                        <Button fx:id="btnSalva" maxHeight="1.7976931348623157E308" maxWidth="100.0" mnemonicParsing="false" onMouseClicked="#salvaValutazione" onMouseEntered="#onMouseEntered" onMouseExited="#onMouseExited" style="-fx-background-color: #00c0f1;" text="Save" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="5" />
                         <ScrollPane prefHeight="200.0" prefWidth="200.0" style="-fx-border-radius: 5; -fx-border-color: #808080;" GridPane.columnSpan="3" GridPane.rowIndex="7">
                            <GridPane.margin>
                               <Insets bottom="10.0" left="100.0" right="100.0" top="10.0" />
@@ -103,12 +103,12 @@
                               <VBox fx:id="vbCommenti" />
                            </content>
                         </ScrollPane>
-                        <Label alignment="CENTER" contentDisplay="CENTER" style="-fx-alignment: CENTER;" text="Commenti" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="6">
+                        <Label alignment="CENTER" contentDisplay="CENTER" style="-fx-alignment: CENTER;" text="Comments" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="6">
                            <font>
                               <Font size="16.0" />
                            </font>
                         </Label>
-                        <TextField fx:id="tfCommento" promptText="Commento..." GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.hgrow="ALWAYS" GridPane.rowIndex="4" GridPane.vgrow="ALWAYS">
+                        <TextField fx:id="tfCommento" promptText="Comment..." GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.hgrow="ALWAYS" GridPane.rowIndex="4" GridPane.vgrow="ALWAYS">
                            <GridPane.margin>
                               <Insets left="2.0" right="5.0" />
                            </GridPane.margin>

@@ -1,7 +1,6 @@
 /*
-Bindella Mattia (748239, VA)
-Riccardo Grazioli (748701, VA)
-Davide Lo Mundo (748745, VA)
+Bindella Mattia
+Davide Lo Mundo
 */
 
 package emotionalsongs.resources.view.controller;
@@ -21,15 +20,14 @@ import java.net.URL;
 import java.util.ResourceBundle;
 
 /**
- * Classe per la gestione dell'autenticazione dell'utente. Carica il componente
- * di login o di registrazione dinamicamente.
+ * Handles user authentication. It dynamically loads the login or registration
+ * component.
  * 
- * @author Bindella Mattia (748239, VA)
- * @author Riccardo Grazioli (748701, VA)
- * @author Davide Lo Mundo (748745, VA)
+ * @author Bindella Mattia
+ * @author Davide Lo Mundo
  * 
- * @version 2.0
- * @since 2023-09-02
+ * @version 3.0
+ * @since 2026-09-16
  */
 public class Auth implements Initializable {
     @FXML
@@ -53,10 +51,10 @@ public class Auth implements Initializable {
      */
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-        // Carica l'immagine nell'ImageView durante l'inizializzazione
+        // Load the image into the ImageView during initialization.
         Image image = new Image("/img/logoES.png");
         logo.setImage(image);
-        // carica lo stage login.fxml nell'anchor pane login
+        // Load the login view into the anchor pane.
         try {
             FXMLLoader loaderLogin = new FXMLLoader(getClass().getResource("/components/login.fxml"));
             apLogin.getChildren().add(loaderLogin.load());
@@ -83,7 +81,7 @@ public class Auth implements Initializable {
         }
     }
 
-    // Metodo per il caricamento del componente di registrazione.
+    // Loads the registration component.
     @FXML
     private void goToSignIn() {
         loadComponent("/components/registrazione.fxml");
@@ -92,7 +90,7 @@ public class Auth implements Initializable {
         btnToHome.setVisible(false);
     }
 
-    // Metodo per il caricamento del componente di login.
+    // Loads the login component.
     @FXML
     private void goToLogin() {
         loadComponent("/components/login.fxml");
@@ -101,7 +99,7 @@ public class Auth implements Initializable {
         btnToHome.setVisible(true);
     }
 
-    // Metodo per il caricamento della schermata principale.
+    // Loads the main application window.
     @FXML
     private void goToHome() {
         try {
@@ -119,7 +117,7 @@ public class Auth implements Initializable {
             stage.setMinWidth(screenWidth * 0.5);
             stage.setMinHeight(screenHeight * 0.5);
 
-            // Creazione della scena e impostazione delle dimensioni proporzionali
+            // Create the scene and size it proportionally.
             Scene scene = new Scene(root, screenWidth * 0.8, screenHeight * 0.7);
             stage.setTitle("EmotionalSongs");
             stage.getIcons().add(new Image("/img/logoES.png"));
@@ -130,7 +128,7 @@ public class Auth implements Initializable {
         }
     }
 
-    // Metodo per il caricamento di un'icona all'interno di un bottone.
+    // Loads an icon into a button.
     private void setButtonIcon(Button button, String path) {
         ImageView image = new ImageView(path);
         image.setFitWidth(20);

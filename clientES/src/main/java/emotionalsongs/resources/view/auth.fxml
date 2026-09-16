@@ -11,7 +11,7 @@
 
 <AnchorPane id="AnchorPane" prefHeight="503.0" prefWidth="854.0" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/18" xmlns:fx="http://javafx.com/fxml/1" fx:controller="emotionalsongs.resources.view.controller.Auth">
     <children>
-        <!-- Pannello con logo e titolo -->
+        <!-- Logo and title panel -->
         <AnchorPane fx:id="iconPane" layoutX="-1.0" prefHeight="503.0" prefWidth="398.0" style="-fx-background-color: linear-gradient(to right, blue, #ff0059);" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="-1.0" AnchorPane.topAnchor="0.0">
             <children>
                <ImageView fx:id="logo" fitHeight="133.0" fitWidth="143.0" layoutX="127.0" layoutY="152.0" pickOnBounds="true" preserveRatio="true" />
@@ -25,14 +25,14 @@
                 </Label>
             </children>
         </AnchorPane>
-      <!-- Pannello per le pagine di login e registrazione -->
+    <!-- Container for the login and registration pages -->
       <AnchorPane fx:id="apLogin" layoutX="409.0" layoutY="13.0" minHeight="414.0" minWidth="435.0" prefHeight="414.0" prefWidth="435.0" />
       <HBox layoutX="500.0" layoutY="427.0" spacing="40.0">
          <children>
-            <Button fx:id="btnToSignIn" alignment="CENTER" mnemonicParsing="false" onMouseClicked="#goToSignIn" prefHeight="30.0" text="Non sei iscritto? Clicca qui!" />
+            <Button fx:id="btnToSignIn" alignment="CENTER" mnemonicParsing="false" onMouseClicked="#goToSignIn" prefHeight="30.0" text="No account yet? Sign up" />
             <Button fx:id="btnToHome" mnemonicParsing="false" onMouseClicked="#goToHome" prefHeight="30.0" text="Home" />
          </children>
       </HBox>
-      <Button fx:id="btnToLogin" layoutX="577.0" layoutY="454.0" mnemonicParsing="false" onMouseClicked="#goToLogin" text="Indietro a Login" visible="false" />
+         <Button fx:id="btnToLogin" layoutX="577.0" layoutY="454.0" mnemonicParsing="false" onMouseClicked="#goToLogin" text="Back to login" visible="false" />
     </children>
 </AnchorPane>

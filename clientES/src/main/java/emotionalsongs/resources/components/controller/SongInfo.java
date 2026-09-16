@@ -33,12 +33,11 @@ import emotionalsongs.util.RemoteManager;
  * Mostra le informazioni della canzone e le sue valutazioni e permette di
  * aggiungere una valutazione.
  * 
- * @author Bindella Mattia (748239, VA)
- * @author Riccardo Grazioli (748701, VA)
- * @author Davide Lo Mundo (748745, VA)
+ * @author Bindella Mattia
+ * @author Davide Lo Mundo
  * 
- * @version 2.0
- * @since 2023-09-02
+ * @version 3.0
+ * @since 2026-09-16
  */
 public class SongInfo implements Initializable {
     @FXML
@@ -118,7 +117,7 @@ public class SongInfo implements Initializable {
     // Controlla che i campi siano stati compilati correttamente.
     @FXML
     private void salvaValutazione() {
-        if (!cbEmozione.getValue().equals("Emozione") && !cbVoto.getValue().equals("Voto")
+        if (!cbEmozione.getValue().equals("Emotion") && !cbVoto.getValue().equals("Score")
                 && !(tfCommento.getText().length() > 255)) {
             try {
                 createAndSaveValutazione();
@@ -126,14 +125,14 @@ public class SongInfo implements Initializable {
                 setGrafico();
                 resetInputFields();
             } catch (Exception e) {
-                lbErrori.setText("* Assicurati di aver effettuato l'accesso!");
+                lbErrori.setText("* Make sure you are signed in!");
                 lbErrori.setVisible(true);
             }
         } else {
             if (tfCommento.getText().length() > 255) {
-                lbErrori.setText("* Il commento non può superare i 256 caratteri");
+                lbErrori.setText("* The comment cannot exceed 256 characters");
             } else {
-                lbErrori.setText("* Seleziona un'emozione e un voto");
+                lbErrori.setText("* Select an emotion and a score");
             }
             lbErrori.setVisible(true);
         }
@@ -165,12 +164,12 @@ public class SongInfo implements Initializable {
 
     // Inizializza le ComboBox.
     private void setupComboBoxes() {
-        cbEmozione.getItems().addAll("Emozione", "Amazement", "Solemnity", "Tenderness", "Nostalgia", "Calmness",
+        cbEmozione.getItems().addAll("Emotion", "Amazement", "Solemnity", "Tenderness", "Nostalgia", "Calmness",
                 "Power", "Joy",
                 "Tension", "Sadness");
-        cbVoto.getItems().addAll("Voto", "1", "2", "3", "4", "5");
-        cbEmozione.setValue("Emozione");
-        cbVoto.setValue("Voto");
+        cbVoto.getItems().addAll("Score", "1", "2", "3", "4", "5");
+        cbEmozione.setValue("Emotion");
+        cbVoto.setValue("Score");
     }
 
     // Inizializza le Label.
@@ -205,8 +204,8 @@ public class SongInfo implements Initializable {
     // Resetta i campi di input.
     private void resetInputFields() {
         tfCommento.clear();
-        cbEmozione.setValue("Emozione");
-        cbVoto.setValue("Voto");
+        cbEmozione.setValue("Emotion");
+        cbVoto.setValue("Score");
     }
 
     // Colora le barre del grafico.

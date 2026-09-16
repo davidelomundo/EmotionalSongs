@@ -2,31 +2,30 @@ package emotionalsongs.model;
 
 import java.io.Serializable;
 import java.rmi.RemoteException;
-import java.sql.*;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 
 import emotionalsongs.remote.RemoteValutazione;
 import emotionalsongs.util.DatabaseManager;
 
 /**
- * La classe Valutazione modella il concetto di valutazione come un insieme di
- * attributi che rappresentano il voto, il commento e l'emozione associati ad
- * una canzone.
- * 
- * Implementa {@code Serializable} per permettere la serializzazione e la
- * trasmissione dell'oggetto tra client e server.
- * Implementa l'interfaccia {@link RemoteValutazione} per permettere di chiamare i
- * metodi remoti.
- * 
- * @author Bindella Mattia (748239, VA)
- * @author Riccardo Grazioli (748701, VA)
- * @author Davide Lo Mundo (748745, VA)
- * 
- * @version 2.0
- * @since 2023-09-02
+ * Represents a song rating with score, comment, and emotion.
+ *
+ * Implements Serializable so the object can be serialized and sent between
+ * client and server.
+ * Implements RemoteValutazione to expose remote operations.
+ *
+ * @author Bindella Mattia
+ * @author Davide Lo Mundo
+ *
+ * @version 3.0
+ * @since 2026-09-16
  */
 public class Valutazione implements Serializable, RemoteValutazione {
-    // Attributi
     private static final long serialVersionUID = 1L;
+
     private String username;
     private String idCanzone;
     private Emozione emozione;
@@ -34,8 +33,7 @@ public class Valutazione implements Serializable, RemoteValutazione {
     private int voto;
 
     /**
-     * Uso di una struttura dati enumerativa per la definizione dei tipi di emozioni
-     * che possono essere associate ad una valutazione.
+     * Enumeration of the emotion types that can be associated with a rating.
      */
     public enum Emozione {
         Amazement,
@@ -50,24 +48,22 @@ public class Valutazione implements Serializable, RemoteValutazione {
     }
 
     /**
-     * Costruttore per la creazione di un oggetto {@code Valutazione} senza
-     * parametri.
-     * 
-     * @throws RemoteException errore nella comunicazione tra client e server.
+     * Creates an empty Valutazione instance.
+     *
+     * @throws RemoteException if a remote communication error occurs.
      */
     public Valutazione() throws RemoteException {
         super();
     }
 
     /**
-     * Costruttore per la creazione di un oggetto {@code Valutazione}
-     * parametrizzato.
-     * 
-     * @param voto       voto associato alla valutazione.
-     * @param commento   commento associato alla valutazione.
-     * @param emozione emozione associata alla valutazione.
-     * @param idCanzone  id della canzone valutata.
-     * @param username   username dell'utente che ha effettuato la valutazione.
+     * Creates a parameterized rating instance.
+     *
+     * @param voto the rating score.
+     * @param commento the rating comment.
+     * @param emozione the associated emotion.
+     * @param idCanzone the rated song ID.
+     * @param username the username of the user who submitted the rating.
      */
     public Valutazione(int voto, String commento, Emozione emozione, String idCanzone, String username) {
         this.username = username;
@@ -78,56 +74,55 @@ public class Valutazione implements Serializable, RemoteValutazione {
     }
 
     /**
-     * Restituisce l'ID dell'utente che ha effettuato la valutazione.
-     * 
-     * @return ID dell'utente che ha effettuato la valutazione.
+     * Returns the username of the user who submitted the rating.
+     *
+     * @return the username of the user who submitted the rating.
      */
     public String getUsername() {
         return this.username;
     }
 
     /**
-     * Restituisce l'ID della canzone valutata.
-     * 
-     * @return ID della canzone valutata.
+     * Returns the rated song ID.
+     *
+     * @return the rated song ID.
      */
     public String getIDCanzone() {
         return this.idCanzone;
     }
 
     /**
-     * Restituisce l'emozione associata alla valutazione.
-     * 
-     * @return emozione associata alla valutazione.
+     * Returns the associated emotion.
+     *
+     * @return the associated emotion.
      */
     public Emozione getEmozione() {
         return this.emozione;
     }
 
     /**
-     * Restituisce il commento associato alla valutazione.
-     * 
-     * @return commento associato alla valutazione.
+     * Returns the rating comment.
+     *
+     * @return the rating comment.
      */
     public String getCommento() {
         return this.commento;
     }
 
     /**
-     * Restituisce il voto associato alla valutazione.
-     * 
-     * @return voto associato alla valutazione.
+     * Returns the rating score.
+     *
+     * @return the rating score.
      */
     public int getVoto() {
         return this.voto;
     }
 
     /**
-     * Restituisce un array di interi con la somma delle diverse emozioni registrate
-     * da una canzone.
-     * 
-     * @return array che somma il numero di emozioni registrate per ogni tipo.
-     * @param idCanzone id della canzone di cui si vogliono conoscere le emozioni.
+     * Returns the aggregated emotion counts for a song.
+     *
+     * @param idCanzone the song ID whose emotions should be retrieved.
+     * @return an array containing the total counts for each emotion.
      */
     public int[] getContEmozioni(String idCanzone) {
         int[] cont = new int[Emozione.values().length];
@@ -151,12 +146,11 @@ public class Valutazione implements Serializable, RemoteValutazione {
     }
 
     /**
-     * Restituisce un colore in base al tipo di emozione. Il colore è usato per le
+     * Restituisce un colore in base al tipo di emozione. Il colore e usato per le
      * etichette mostrate nelle varie schermate dell'applicazione.
-     * 
-     * @return stringa contenente il colore per l'etichetta.
+     *
      * @param number indice corrispondente all'emozione.
-     * 
+     * @return stringa contenente il colore per l'etichetta.
      */
     public static String getColor(int number) {
         switch (number) {
@@ -178,18 +172,24 @@ public class Valutazione implements Serializable, RemoteValutazione {
                 return "crimson";
             case 8:
                 return "blue";
+            default:
+                return "grey";
         }
-        return "grey";
     }
 
     /**
-     * Override del metodo toString per la definizione di una {@code String}
-     * contente tutti i campi di Valutazione.
-     * 
-     * @return {@code String} contenente tutti i dati della valutazione.
+     * Returns a String containing all rating data.
+     *
+     * @return a String containing all rating data.
      */
     @Override
     public String toString() {
-        return emozione.toString();
+        return "Valutazione{" +
+                "username='" + username + '\'' +
+                ", idCanzone='" + idCanzone + '\'' +
+                ", emozione=" + emozione +
+                ", commento='" + commento + '\'' +
+                ", voto=" + voto +
+                '}';
     }
 }
